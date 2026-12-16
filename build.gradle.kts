@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.ebay"
-version = "0.3.0"
+version = "0.4.0"
 
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(17)) }
@@ -64,6 +64,18 @@ apollo {
         packageName.set("com.ebay.listingmanagement.generated.graphql")
         srcDir("src/main/graphql")
         // Apollo looks for schema.graphqls and *.graphql in srcDir
+        mapScalarToKotlinString("CountryCode")
+        mapScalarToKotlinString("DateTime")
+        mapScalarToKotlinString("Decimal")
+        mapScalarToKotlinString("Duration")
+        mapScalarToKotlinString("Epid")
+        mapScalarToKotlinString("HttpOrHttpsUrl")
+        mapScalarToKotlinString("HttpsUrl")
+        mapScalarToKotlinString("IdempotencyKey")
+        mapScalarToKotlinString("Invoicee")
+        mapScalarToKotlinLong("Long")
+        mapScalarToKotlinInt("Percentage")
+        mapScalarToKotlinString("Time")
     }
 }
 
@@ -92,7 +104,7 @@ publishing {
             from(components["java"])
             groupId = "com.ebay"
             artifactId = "listing-management-java-sdk"
-            version = "0.3.0"
+            version = "0.4.0"
         }
     }
 }

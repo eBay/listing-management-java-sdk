@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * The enumeration value that indicates the state of the task that was submitted in the request. See &lt;strong&gt;FeedStatusEnum&lt;/strong&gt; for information. &lt;p&gt;The values &lt;code&gt;COMPLETED&lt;/code&gt; and &lt;code&gt;COMPLETED_WITH_ERROR&lt;/code&gt; indicate the Order Report file is ready to download.&lt;/p&gt;
+ * The status of the task. Users must wait until status is complete before moving on to the next step (such as uploading/downloading a file).
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum FeedStatusEnum implements ValuedEnum {

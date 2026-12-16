@@ -34,18 +34,13 @@
   ],
   "security": [
     {
-      "api_auth": [
-        "https://api.ebay.com/oauth/api_scope/sell.stores",
-        "eBayUser"
-      ]
+      "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
     }
   ],
   "paths": {
     "/store/categories": {
       "get": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method is used to retrieve the category hierarchy for an eBay user's store.<br><br><span class=\"tablenote\"><strong>Note:</strong> Three levels of store categories are supported.</span>",
         "operationId": "getStoreCategories",
         "responses": {
@@ -100,17 +95,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       },
       "post": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method is used to add a single new custom category to a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the add category operation.<br><br><span class=\"tablenote\"><strong>Note:</strong> Three levels of store categories are supported.</span><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.</p></div>",
         "operationId": "addStoreCategory",
         "parameters": [
@@ -240,19 +230,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       }
     },
     "/store/categories/{category_id}": {
       "put": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method is used to rename the single category of a user's eBay store through a synchronous request.",
         "operationId": "renameStoreCategory",
         "parameters": [
@@ -364,17 +349,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method is used to delete one custom category of a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the delete category operation.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.</p></div>",
         "operationId": "deleteStoreCategory",
         "parameters": [
@@ -476,19 +456,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       }
     },
     "/store": {
       "get": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method is used to retrieve information for an eBay user's store such as store name, store URL, and description.",
         "operationId": "getStore",
         "responses": {
@@ -543,19 +518,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       }
     },
     "/store/tasks/{task_id}": {
       "get": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method retrieves the current status of a recent store operation. The unique identifier of the task is passed in as a path parameter.",
         "operationId": "getStoreTask",
         "parameters": [
@@ -633,19 +603,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       }
     },
     "/store/tasks": {
       "get": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it's execution time reaches 24 hours.",
         "operationId": "getStoreTasks",
         "responses": {
@@ -700,19 +665,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       }
     },
     "/store/categories/move_category": {
       "post": {
-        "tags": [
-          "store"
-        ],
+        "tags": ["store"],
         "description": "This method is used to move an existing user's eBay store custom category through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. The user calls <b>getStoreTask</b> to retrieve the status of the move category operation.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.</p></div>",
         "operationId": "moveStoreCategory",
         "parameters": [
@@ -817,10 +777,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.stores",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.stores", "eBayUser"]
           }
         ]
       }
@@ -830,10 +787,7 @@
     "schemas": {
       "AddStoreCategoryRequestType": {
         "type": "object",
-        "required": [
-          "categoryName",
-          "destinationParentCategoryId"
-        ],
+        "required": ["categoryName", "destinationParentCategoryId"],
         "properties": {
           "categoryName": {
             "type": "string",
@@ -927,9 +881,7 @@
       },
       "GetStoreCategoriesResponseType": {
         "type": "object",
-        "required": [
-          "storeCategories"
-        ],
+        "required": ["storeCategories"],
         "properties": {
           "storeCategories": {
             "type": "array",
@@ -943,10 +895,7 @@
       },
       "GetStoreResponseType": {
         "type": "object",
-        "required": [
-          "description",
-          "name"
-        ],
+        "required": ["description", "name"],
         "properties": {
           "description": {
             "type": "string",
@@ -1000,10 +949,7 @@
       },
       "MoveStoreCategoryRequestType": {
         "type": "object",
-        "required": [
-          "categoryId",
-          "destinationParentCategoryId"
-        ],
+        "required": ["categoryId", "destinationParentCategoryId"],
         "properties": {
           "categoryId": {
             "type": "string",
@@ -1022,9 +968,7 @@
       },
       "RenameStoreCategoryRequestType": {
         "type": "object",
-        "required": [
-          "categoryName"
-        ],
+        "required": ["categoryName"],
         "properties": {
           "categoryName": {
             "type": "string",
@@ -1035,12 +979,7 @@
       },
       "StoreCategoryType": {
         "type": "object",
-        "required": [
-          "categoryId",
-          "categoryName",
-          "level",
-          "order"
-        ],
+        "required": ["categoryId", "categoryName", "level", "order"],
         "properties": {
           "categoryId": {
             "type": "string",
@@ -1083,20 +1022,11 @@
       "StoreTaskStatusEnum": {
         "type": "object",
         "description": "This enumerated type is used to provide the processing status of a task. | - **COMPLETED**: The category changes completed successfully. - **FAILED**: The category changes failed. - **PENDING**: The category changes are still pending.",
-        "enum": [
-          "COMPLETED",
-          "FAILED",
-          "PENDING"
-        ]
+        "enum": ["COMPLETED", "FAILED", "PENDING"]
       },
       "StoreTaskType": {
         "type": "object",
-        "required": [
-          "id",
-          "message",
-          "status",
-          "type"
-        ],
+        "required": ["id", "message", "status", "type"],
         "properties": {
           "id": {
             "type": "string",
@@ -1120,11 +1050,7 @@
       "StoreTaskTypeEnum": {
         "type": "string",
         "description": "This enumerated type is used to provide the kind of store task being performed. | - **ADD_STORE_CATEGORY**: Add a single category to the store. - **MOVE_STORE_CATEGORY**: Move a single category from one place in the store category structure to another. - **DELETE_STORE_CATEGORY**: Delete a single category from the store.",
-        "enum": [
-          "ADD_STORE_CATEGORY",
-          "MOVE_STORE_CATEGORY",
-          "DELETE_STORE_CATEGORY"
-        ]
+        "enum": ["ADD_STORE_CATEGORY", "MOVE_STORE_CATEGORY", "DELETE_STORE_CATEGORY"]
       }
     },
     "securitySchemes": {

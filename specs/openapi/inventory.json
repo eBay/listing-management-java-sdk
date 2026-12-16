@@ -23,15 +23,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/bulk_create_or_replace_inventory_item": {
       "post": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "<span class=\"tablenote\"><strong>Note:</strong> Please note that any eBay listing created using the Inventory API cannot be revised or relisted using the Trading API calls.</span><br><span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br>This call can be used to create and/or update up to 25 new inventory item records. It is up to sellers whether they want to create a complete inventory item records right from the start, or sellers can provide only some information with the initial <strong>bulkCreateOrReplaceInventoryItem</strong> call, and then make one or more additional <strong>bulkCreateOrReplaceInventoryItem</strong> calls to complete all required fields for the inventory item records and prepare for publishing. Upon first creating inventory item records, only the SKU values are required.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#inventory_item \" target=\"_blank\">Inventory item fields</a> for a list of fields required to publish an offer.</p></span></div><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all eBay REST API calls, this call also requires the <code>Content-Language</code> and <code>Content-Type</code> headers.</span><br> In the case of updating existing inventory item records, the <strong>bulkCreateOrReplaceInventoryItem</strong> call will do a complete replacement of the existing inventory item records, so all fields that are currently defined for the inventory item record are required in that update action, regardless of whether their values changed. So, when replacing/updating an inventory item record, it is advised that the seller run a 'Get' call to retrieve the full details of the inventory item records and see all of its current values/settings before attempting to update the records. Any changes that are made to inventory item records that are part of one or more active eBay listings, a successful call will automatically update these active listings. <br><br>The key information that is set with the <strong>bulkCreateOrReplaceInventoryItem</strong> call include: <ul> <li>Seller-defined SKU value for the product. Each seller product, including products within an item inventory group, must have their own SKU value. </li> <li>Condition of the item</li> <li>Product details, including any product identifier(s), such as a UPC, ISBN, EAN, or Brand/Manufacturer Part Number pair, a product description, a product title, product/item aspects, and links to images. eBay will use any supplied eBay Product ID (ePID) or a GTIN (UPC, ISBN, or EAN) and attempt to match those identifiers to a product in the eBay Catalog, and if a product match is found, the product details for the inventory item will automatically be populated.</li> <li>Quantity of the inventory item that is available for purchase</li> <li>Package weight and dimensions, which is required if the seller will be offering calculated shipping options. The package weight will also be required if the seller will be providing flat-rate shipping services, but charging a weight surcharge.</li> </ul><p>For those who prefer to create or update a single inventory item record, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-createorreplaceinventoryitem\">createOrReplaceInventoryItem</a> method can be used.</p>",
         "operationId": "bulkCreateOrReplaceInventoryItem",
         "parameters": [
@@ -455,18 +451,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/bulk_get_inventory_item": {
       "post": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "This call retrieves up to 25 inventory item records. The SKU value of each inventory item record to retrieve is specified in the request payload.<br><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> header.</span><br>For those who prefer to retrieve only one inventory item record by SKU value, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-getinventoryitem\" target=\"_blank\">getInventoryItem</a> method can be used. To retrieve all inventory item records defined on the seller's account, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-getinventoryitems\" target=\"_blank\">getInventoryItems</a> method can be used (with pagination control if desired).",
         "operationId": "bulkGetInventoryItem",
         "parameters": [
@@ -591,9 +583,7 @@
     },
     "/bulk_update_price_quantity": {
       "post": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "This call is used by the seller to update the total ship-to-home quantity of one inventory item, and/or to update the price and/or quantity of one or more offers associated with one inventory item. Up to 25 offers associated with an inventory item may be updated with one <strong>bulkUpdatePriceQuantity</strong> call. Only one SKU (one product) can be updated per call.<br><br><span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> header.</span><br>The <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-getoffers\" target=\"_blank\">getOffers</a> call can be used to retrieve all offers associated with a SKU. The seller will just pass in the correct SKU value through the <strong>sku</strong> query parameter. To update an offer, the <strong>offerId</strong> value is required, and this value is returned in the <strong>getOffers</strong> call response. It is also useful to know which offers are unpublished and which ones are published. To get this status, look for the <strong>status</strong> value in the <strong>getOffers</strong> call response. Offers in the published state are live eBay listings, and these listings will be revised with a successful <strong>bulkUpdatePriceQuantity</strong> call.<br><br>An issue will occur if duplicate <strong>offerId</strong> values are passed through the same <strong>offers</strong> container, or if one or more of the specified offers are associated with different products/SKUs.<br><br><span class=\"tablenote\"><strong>Note:</strong> For multiple-variation listings, it is recommended that the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-bulkupdatepricequantity\" target=\"_blank\">bulkUpdatePriceQuantity</a> call be used to update price and quantity information for each SKU within that multiple-variation listing instead of using <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-createorreplaceinventoryitem\" target=\"_blank\">createOrReplaceInventoryItem</a> calls to update the price and quantity for each SKU. Just remember that only one SKU (one product variation) can be updated per call.</span></p>",
         "operationId": "bulkUpdatePriceQuantity",
         "parameters": [
@@ -693,18 +683,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/inventory_item/{sku}": {
       "get": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "This call retrieves the inventory item record for a given SKU. The SKU value is passed in at the end of the call URI. There is no request payload for this call.<br><br>The <code>authorization</code> header is the only required HTTP header for this call, and it is required for all Inventory API calls. See the <strong>HTTP request headers</strong> section for more information.<br><br>For those who prefer to retrieve numerous inventory item records by SKU value with one call (up to 25 at a time), the <strong>bulkGetInventoryItem</strong> method can be used. To retrieve all inventory item records defined on the seller's account, the <strong>getInventoryItems</strong> method can be used (with pagination control if desired).",
         "operationId": "getInventoryItem",
         "parameters": [
@@ -800,9 +786,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "<span class=\"tablenote\"><strong>Note:</strong> Please note that any eBay listing created using the Inventory API cannot be revised or relisted using the Trading API calls.</span><br><span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br>This call creates a new inventory item record or replaces an existing inventory item record. It is up to sellers whether they want to create a complete inventory item record right from the start, or sellers can provide only some information with the initial <strong>createOrReplaceInventoryItem</strong> call, and then make one or more additional <strong>createOrReplaceInventoryItem</strong> calls to complete all required fields for the inventory item record and prepare it for publishing. Upon first creating an inventory item record, only the SKU value in the call path is required.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#inventory_item\" target=\"_blank\">Inventory item fields</a> for a list of fields required to publish an offer.</p></span></div><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> and <code>Content-Language</code> headers.</span><br> In the case of replacing an existing inventory item record, the <strong>createOrReplaceInventoryItem</strong> call will do a complete replacement of the existing inventory item record, so all fields that are currently defined for the inventory item record are required in that update action, regardless of whether their values changed. So, when replacing/updating an inventory item record, it is advised that the seller run a <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-getinventoryitem\" target=\"_blank\">getInventoryItem</a> call to retrieve the full inventory item record and see all of its current values/settings before attempting to update the record. And if changes are made to an inventory item that is part of one or more active eBay listings, a successful call will automatically update these eBay listings. <br><br>The key information that is set with the <strong>createOrReplaceInventoryItem</strong> call include: <ul> <li>The seller-defined SKU value for the product. Each seller product, including products within an item inventory group, must have their own SKU value. This SKU value is passed in at the end of the call URI.</li> <li>The condition of the item.</li> <li>Product details, including any product identifier(s), such as a UPC, ISBN, EAN, or Brand/Manufacturer Part Number pair, a product description, a product title, product/item aspects, and links to images. eBay will use any supplied eBay Product ID (ePID) or a GTIN (UPC, ISBN, or EAN) and attempt to match those identifiers to a product in the eBay Catalog, and if a product match is found, the product details for the inventory item will automatically be populated.</li> <li>The quantity of the inventory item that is available for purchase.</li> <li>Package weight and dimensions, which is required if the seller will be offering calculated shipping options. The package weight will also be required if the seller will be providing flat-rate shipping services, but charging a weight surcharge.</li> </ul> <p>In addition to the <code>authorization</code> header, which is required for all eBay REST API calls, the <strong>createOrReplaceInventoryItem</strong> call also requires the <code>Content-Language</code> header, that sets the natural language that will be used in the field values of the request payload. For US English, the code value passed in this header should be <code>en-US</code>. To view other supported <code>Content-Language</code> values, and to read more about all supported HTTP headers for eBay REST API calls, see the <a href=\"/api-docs/static/rest-request-components.html#HTTP\" target=\"_blank\">HTTP request headers</a> topic in the <strong>Using eBay RESTful APIs</strong> document.</p><p>For those who prefer to create or update numerous inventory item records with one call (up to 25 at a time), the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-bulkcreateorreplaceinventoryitem\" target=\"_blank\">bulkCreateOrReplaceInventoryItem</a> method can be used.</p>",
         "operationId": "createOrReplaceInventoryItem",
         "parameters": [
@@ -1599,16 +1583,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "This call is used to delete an inventory item record associated with a specified SKU. A successful call will not only delete that inventory item record, but will also have the following effects:<ul><li>Delete any and all unpublished offers associated with that SKU;</li><li>Delete any and all single-variation eBay listings associated with that SKU;</li><li>Automatically remove that SKU from a multiple-variation listing and remove that SKU from any and all inventory item groups in which that SKU was a member.</li></ul><p>The <code>authorization</code> header is the only required HTTP header for this call. See the <strong>HTTP request headers</strong> section for more information.</p>",
         "operationId": "deleteInventoryItem",
         "parameters": [
@@ -1689,18 +1669,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/inventory_item": {
       "get": {
-        "tags": [
-          "inventory_item"
-        ],
+        "tags": ["inventory_item"],
         "description": "This call retrieves all inventory item records defined for the seller's account. The <strong>limit</strong> query parameter allows the seller to control how many records are returned per page, and the <strong>offset</strong> query parameter is used to retrieve a specific page of records. The seller can make multiple calls to scan through multiple pages of records. There is no request payload for this call.<br><br>The <code>authorization</code> header is the only required HTTP header for this call, and it is required for all Inventory API calls. See the <strong>HTTP request headers</strong> section for more information.<br><br>For those who prefer to retrieve numerous inventory item records by SKU value with one call (up to 25 at a time), the <strong>bulkGetInventoryItem</strong> method can be used.",
         "operationId": "getInventoryItems",
         "parameters": [
@@ -1809,9 +1785,7 @@
     },
     "/inventory_item/{sku}/product_compatibility": {
       "get": {
-        "tags": [
-          "product_compatibility"
-        ],
+        "tags": ["product_compatibility"],
         "description": "This call is used by the seller to retrieve the list of products that are compatible with the inventory item. The SKU value for the inventory item is passed into the call URI, and a successful call with return the compatible vehicle list associated with this inventory item. Product compatibility is currently only applicable to motor vehicle parts and accessory categories, but more categories may be supported in the future.",
         "operationId": "getProductCompatibility",
         "parameters": [
@@ -1907,9 +1881,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "product_compatibility"
-        ],
+        "tags": ["product_compatibility"],
         "description": "This call is used by the seller to create or replace a list of products that are compatible with the inventory item. The inventory item is identified with a SKU value in the URI. Product compatibility is currently only applicable to motor vehicle parts and accessory categories, but more categories may be supported in the future.<br><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> and <code>Content-Language</code> headers.</span>",
         "operationId": "createOrReplaceProductCompatibility",
         "parameters": [
@@ -2251,16 +2223,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "product_compatibility"
-        ],
+        "tags": ["product_compatibility"],
         "description": "This call is used by the seller to delete the list of products that are compatible with the inventory item that is associated with the compatible product list. The inventory item is identified with a SKU value in the URI. Product compatibility is currently only applicable to motor vehicle parts and accessory categories, but more categories may be supported in the future.",
         "operationId": "deleteProductCompatibility",
         "parameters": [
@@ -2341,18 +2309,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/inventory_item_group/{inventoryItemGroupKey}": {
       "get": {
-        "tags": [
-          "inventory_item_group"
-        ],
+        "tags": ["inventory_item_group"],
         "description": "This call retrieves the inventory item group for a given <strong>inventoryItemGroupKey</strong> value. The <strong>inventoryItemGroupKey</strong> value is passed in at the end of the call URI.",
         "operationId": "getInventoryItemGroup",
         "parameters": [
@@ -2448,9 +2412,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "inventory_item_group"
-        ],
+        "tags": ["inventory_item_group"],
         "description": "<span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br>This call creates a new inventory item group or updates an existing inventory item group. It is up to sellers whether they want to create a complete inventory item group record right from the start, or sellers can provide only some information with the initial <strong>createOrReplaceInventoryItemGroup</strong> call, and then make one or more additional <strong>createOrReplaceInventoryItemGroup</strong> calls to complete the inventory item group record. Upon first creating an inventory item group record, the only required elements are  the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item_group-createorreplaceinventoryitemgroup.inventoryitemgroup.subtitle\" target=\"_blank\">inventoryItemGroupKey</a> identifier in the call URI, and the members of the inventory item group specified through the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item_group-createorreplaceinventoryitemgroup.inventoryitemgroup.variantskus\" target=\"_blank\">variantSKUs</a> array in the request payload.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#inventory_item_group\" target=\"_blank\">Inventory item group fields</a> for a list of fields required to publish an offer.</p></span></div><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> and <code>Content-Language</code> headers.</span><br>In the case of updating/replacing an existing inventory item group, this call does a complete replacement of the existing inventory item group record, so all fields (including the member SKUs) that make up the inventory item group are required, regardless of whether their values changed. So, when replacing/updating an inventory item group record, it is advised that the seller run a <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-inventory_item_group-getinventoryitemgroup\" target=\"_blank\">getInventoryItemGroup</a> call for that inventory item group to see all of its current values/settings/members before attempting to update the record. And if changes are made to an inventory item group that is part of a live, multiple-variation eBay listing, these changes automatically update the eBay listing. For example, if a SKU value is removed from the inventory item group, the corresponding product variation will be removed from the eBay listing as well.<br><br>In addition to the required inventory item group identifier and member SKUs, other key information that is set with this call include: <ul> <li>Title and description of the inventory item group. The string values provided in these fields will actually become the listing title and listing description of the listing once the first SKU of the inventory item group is published successfully</li> <li>Common aspects that inventory items in the group share</li> <li>Product aspects that vary within each product variation</li> <li>Links to images demonstrating the variations of the product, and these images should correspond to the product aspect that is set with the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-listing-bulkmigratelisting\" target=\"_blank\">variesBy.aspectsImageVariesBy</a> field</li> </ul><br><span class=\"tablenote\"><b>Note:</b> For more information, see <a href=\"/api-docs/sell/static/inventory/inventory-item-groups.html\" target=\"_blank\">Creating and managing inventory item groups</a>.</span>",
         "operationId": "createOrReplaceInventoryItemGroup",
         "parameters": [
@@ -2967,16 +2929,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "inventory_item_group"
-        ],
+        "tags": ["inventory_item_group"],
         "description": "This call deletes the inventory item group for a given <strong>inventoryItemGroupKey</strong> value.",
         "operationId": "deleteInventoryItemGroup",
         "parameters": [
@@ -3057,18 +3015,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/bulk_migrate_listing": {
       "post": {
-        "tags": [
-          "listing"
-        ],
+        "tags": ["listing"],
         "description": "This call is used to convert existing eBay Listings to the corresponding Inventory API objects. If an eBay listing is successfully migrated to the Inventory API model, new Inventory Location, Inventory Item, and Offer objects are created. For a multiple-variation listing that is successfully migrated, in addition to the three new Inventory API objects just mentioned, an Inventory Item Group object will also be created. If the eBay listing is a motor vehicle part or accessory listing with a compatible vehicle list (<strong>ItemCompatibilityList</strong> container in Trading API's Add/Revise/Relist/Verify calls), a Product Compatibility object will be created.<br><br><h4>Migration Requirements</h4><br>To be eligible for migration, the active eBay listings must meet the following requirements:<ul><li>Listing type is Fixed-Price<p><span class=\"tablenote\"><strong>Note:</strong> Auction listings are supported by the Inventory API, but the <b>bulkMigrateListing</b> method cannot be used to migrate auction listings.</span></p></li><li>The item(s) in the listings must have seller-defined SKU values associated with them, and in the case of a multiple-variation listing, each product variation must also have its own SKU value</li><li>Business Polices (Payment, Return Policy, and Shipping) must be used on the listing, as legacy payment, return policy, and shipping fields will not be accepted. With the Payment Policy associated with a listing, the immediate payment requirement must be enabled.</li><li>The postal/zip code (<strong>PostalCode</strong> field in Trading's <strong>ItemType</strong>) or city (<strong>Location</strong> field in Trading's <strong>ItemType</strong>) must be set in the listing; the country is also needed, but this value is required in Trading API, so it will always be set for every listing</li></ul><br><h3>Unsupported Listing Features</h3><br>The following features are not yet available to be set or modified through the Inventory API, but they will remain on the active eBay listing, even after a successful migration to the Inventory model. The downside to this is that the seller will be completely blocked (in APIs or My eBay) from revising these features/settings once the migration takes place:<ul><li>Any listing-level Buyer Requirements</li><li>Listing enhancements like a bold listing title or Gallery Plus</li></ul><br><h3>Making the Call</h3><br>In the request payload of the <strong>bulkMigrateListings</strong> call, the seller will pass in an array of one to five eBay listing IDs (aka Item IDs). To save time and hassle, that seller should do a pre-check on each listing to make sure those listings meet the requirements to be migrated to the new Inventory model. This method also requires the <code>Content-Type</code> request header. There are no path or query parameters for this call.<br><br><h3>Call Response</h3><br>If an eBay listing is migrated successfully to the new Inventory model, the following will occur:<ul><li>An Inventory Item object will be created for the item(s) in the listing, and this object will be accessible through the Inventory API</li><li>An Offer object will be created for the listing, and this object will be accessible through the Inventory API</li><li>An Inventory Location object will be created and associated with the Offer object, as an Inventory Location must be associated with a published Offer</li></ul>The response payload of the Bulk Migrate Listings call will show the results of each listing migration. These results include an HTTP status code to indicate the success or failure of each listing migration, the SKU value associated with each item, and if the migration is successful, an Offer ID value. The SKU value will be used in the Inventory API to manage the Inventory Item object, and the Offer ID value will be used in the Inventory API to manage the Offer object. Errors and/or warnings containers will be returned for each listing where an error and/or warning occurred with the attempted migration.<br><br>If a multiple-variation listing is successfully migrated, along with the Offer and Inventory Location objects, an Inventory Item object will be created for each product variation within the listing, and an Inventory Item Group object will also be created, grouping those variations together in the Inventory API platform. For a motor vehicle part or accessory listing that has a specified list of compatible vehicles, in addition to the Inventory Item, Inventory Location, and Offer objects that are created, a Product Compatibility object will also be created in the Inventory API platform.",
         "operationId": "bulkMigrateListing",
         "parameters": [
@@ -3158,18 +3112,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/listing/{listingId}/sku/{sku}/locations": {
       "get": {
-        "tags": [
-          "listing"
-        ],
+        "tags": ["listing"],
         "description": "This method allows sellers to retrieve the locations mapped to a specific SKU within a listing.<br><br>The <b>listingId</b> and <b>sku</b> of the listing are passed in as path parameters. This method only retrieves location mappings for a single SKU value; if a seller wishes to retrieve the location mappings for all items in a multiple-variation listing, this method must be called for each variation in the listing.<br><br>If there are fulfillment center locations mapped to the SKU, they will be returned in the <b>locations</b> array. If no locations are mapped to the SKU, status code <b>404 Not Found</b> will be returned.",
         "operationId": "getSkuLocationMapping",
         "parameters": [
@@ -3276,9 +3226,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "listing"
-        ],
+        "tags": ["listing"],
         "description": "This method allows sellers to map multiple fulfillment center locations to single-SKU listing, or to a single SKU within a multiple-variation listing. This allows eBay to leverage the location metadata associated with a seller's fulfillment centers to calculate more accurate estimated delivery dates on their listing.<br><br><span class=\"tablenote\"><b>Note:</b> While location mappings can be created for listings on any eBay marketplace, the improved delivery date estimate feature is currently only supported for US-based fulfillment centers shipping domestically within the US.</span><br>The listing for which the locations will be mapped is specified through the <b>listingId</b> and <b>sku</b> values associated with the item. Note that only a single SKU value can be identified; if the seller wishes to map locations to multiple/all SKU values in a multiple-variation listing, this method must be called for each of those SKUs within the listing.<br><br><span class=\"tablenote\"><b>Note:</b> Sellers should keep track of <b>listingId</b>/<b>sku</b> pairs that have been used for location mapping, as there is no programmatic way to retrieve or delete these pairs at this time.</span><br>In the case of replacing/updating existing location mappings, this method will do a complete replacement of the location mappings associated with a SKU. This means that each existing location mappings that the seller wants to continue to associate with the SKU are required in the update call, regardless of if they are affected by the update.<br><br>This method is only supported for inventory locations that have <code>FULFILLMENT_CENTER</code> as one of their <b>locationTypes</b>. For more information on fulfillment center locations, see <a href=\"/api-docs/sell/static/inventory/multi-warehouse-program.html#create-location\" target=\"_blank \">Create a fulfillment center location</a>.<br><br>For more information on location mapping features, see <a href=\"/api-docs/sell/static/inventory/multi-warehouse-program.html\" target=\"_blank \">Multi-warehouse program</a> in the Selling Integration Guide.<br><br><span class=\"tablenote\"><b>Note:</b> Only listings with SKU values are supported. Sellers using listings creating through the Trading API can add a SKU value to their single variation listing through the <a href=\"/Devzone/XML/docs/Reference/eBay/AddFixedPriceItem.html#Request.Item.SKU\" target=\"_blank \">Item.SKU</a> field during listing creation or by using the <b>ReviseItem</b> family of calls.</span>",
         "operationId": "createOrReplaceSkuLocationMapping",
         "parameters": [
@@ -3401,16 +3349,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "listing"
-        ],
+        "tags": ["listing"],
         "description": "This method allows sellers to remove all location mappings associated with a specific SKU within a listing.<br><br>The <b>listingId</b> and <b>sku</b> of the listing are passed in as path parameters.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> To remove all location mappings from a multiple-variation listing, this method must be used for each individual SKU in the listing.</p></div>",
         "operationId": "deleteSkuLocationMapping",
         "parameters": [
@@ -3502,18 +3446,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/bulk_create_offer": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call creates multiple offers (up to 25) for specific inventory items on a specific eBay marketplace. Although it is not a requirement for the seller to create complete offers (with all necessary details) right from the start, eBay recommends that the seller provide all necessary details with this call since there is currently no bulk operation available to update multiple offers with one call. The following fields are always required in the request payload:  <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.ebayofferdetailswithkeys.sku\" target=\"_blank\">sku</a>, <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.ebayofferdetailswithkeys.marketplaceid\" target=\"_blank\">marketplaceId</a>, and (listing) <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.ebayofferdetailswithkeys.format\" target=\"_blank\">format</a>. <br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#offer\" target=\"_blank\">Offer fields</a> for a list of fields required to publish an offer.</p></span></div><br>Other information that will be required before a offer can be published are highlighted below: <ul><li>Inventory location</li> <li>Offer price</li> <li>Available quantity</li> <li>eBay listing category</li> <li>Referenced listing policy profiles to set payment, return, and fulfillment values/settings</li> </ul><p><span class=\"tablenote\"><strong>Note:</strong> Though the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.ebayofferdetailswithkeys.includecatalogproductdetails\" target=\"_blank\">includeCatalogProductDetails</a> parameter is not required to be submitted in the request, the parameter defaults to <code>true</code> if omitted.</span><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> and <code>Content-Language</code> headers.</span></p> <p>If the call is successful, unique <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.offerskuresponse.offerid\" target=\"_blank\">offerId</a> values are returned in the response for each successfully created offer. The <strong>offerId</strong> value will be required for many other offer-related calls. Note that this call only stages an offer for publishing. The seller must run either the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer\" target=\"_blank\">publishOffer</a>, <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkpublishoffer\" target=\"_blank\">bulkPublishOffer</a>, or <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishofferbyinventoryitemgroup\" target=\"_blank\">publishOfferByInventoryItemGroup</a> call to convert offer(s) into an active single- or multiple-variation listing.</p><p>For those who prefer to create a single offer per call, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-createoffer\" target=\"_blank\">createOffer</a> method can be used instead.</p>",
         "operationId": "bulkCreateOffer",
         "parameters": [
@@ -3679,18 +3619,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/bulk_publish_offer": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "<span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br>This call is used to convert unpublished offers (up to 25) into  published offers, or live eBay listings. The unique identifier (<a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkpublishoffer.offerkeywithid.offerid\" target=\"_blank\">offerId</a>) of each offer to publish is passed into the request payload. It is possible that some unpublished offers will be successfully created into eBay listings, but others may fail. The response payload will show the results for each <strong>offerId</strong> value that is passed into the request payload. The <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkpublishoffer.offerresponsewithlistingid.errors\" target=\"_blank\">errors</a> and <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkpublishoffer.offerresponsewithlistingid.warnings\" target=\"_blank\">warnings</a> containers will be returned for an offer that had one or more issues being published. <br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling the create or update methods, but become required when publishing the offer to create active listings. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#offer\" target=\"_blank\">Offer fields</a> for a list of fields required to publish an offer.</p></span></div><br>For those who prefer to publish one offer per call, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer\" target=\"_blank\">publishOffer</a> method can be used instead. In the case of a multiple-variation listing, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishofferbyinventoryitemgroup\" target=\"_blank\">publishOfferByInventoryItemGroup</a> call should be used instead, as this call will convert all unpublished offers associated with an inventory item group into a multiple-variation listing.",
         "operationId": "bulkPublishOffer",
         "parameters": [
@@ -4358,18 +4294,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/offer": {
       "get": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call retrieves all existing offers for the specified SKU value. The seller has the option of limiting the offers that are retrieved to a specific eBay marketplace, or to a listing format.<br><br><span class=\"tablenote\"><strong>Note:</strong> At this time, the same SKU value can not be offered across multiple eBay marketplaces, so the <strong>marketplace_id</strong> query parameter currently does not have any practical use for this call.</span><br><span class=\"tablenote\"><strong>Note:</strong> The same SKU can be offered through an auction and a fixed-price listing concurrently. If this is the case, <b>getOffers</b> will return two offers. Otherwise, only one offer will be returned.</span><br>The <code>authorization</code> header is the only required HTTP header for this call. See the <strong>HTTP request headers</strong> section for more information.",
         "operationId": "getOffers",
         "parameters": [
@@ -4504,9 +4436,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call creates an offer for a specific inventory item on a specific eBay marketplace. It is up to the sellers whether they want to create a complete offer (with all necessary details) right from the start, or sellers can provide only some information with the initial <strong>createOffer</strong> call, and then make one or more subsequent <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-updateoffer\" target=\"_blank\">updateOffer</a> calls to complete the offer and prepare to publish the offer. Upon first creating an offer, the following fields are required in the request payload:  <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-createoffer.ebayofferdetailswithkeys.sku\" target=\"_blank\">sku</a>, <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-createoffer.ebayofferdetailswithkeys.marketplaceid\" target=\"_blank\">marketplaceId</a>, and (listing) <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-createoffer.ebayofferdetailswithkeys.format\" target=\"_blank\">format</a>.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#offer\" target=\"_blank\">Offer fields</a> for a list of fields required to publish an offer.</p></span></div><br>Other information that will be required before an offer can be published are highlighted below. These settings are either set with <strong>createOffer</strong>, or they can be set with a subsequent <strong>updateOffer</strong> call: <ul><li>Inventory location</li> <li>Offer price</li> <li>Available quantity</li> <li>eBay listing category</li> <li>Referenced listing policy profiles to set payment, return, and fulfillment values/settings</li> </ul> <p><span class=\"tablenote\"><strong>Note:</strong> Though the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.ebayofferdetailswithkeys.includecatalogproductdetails\" target=\"_blank\">includeCatalogProductDetails</a> parameter is not required to be submitted in the request, the parameter defaults to <code>true</code> if omitted.</span></p><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> and <code>Content-Language</code> headers.</span><p>If the call is successful, a unique <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer.offerskuresponse.offerid\" target=\"_blank\">offerId</a> value is returned in the response. This value will be required for many other offer-related calls. Note that this call only stages an offer for publishing. The seller must run the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer\" target=\"_blank\">publishOffer</a> call to convert the offer to an active eBay listing.</p><p>For those who prefer to create multiple offers (up to 25 at a time) with one call, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkcreateoffer\" target=\"_blank\">bulkCreateOffer</a> method can be used.</p>",
         "operationId": "createOffer",
         "parameters": [
@@ -4657,18 +4587,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/offer/{offerId}": {
       "get": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call retrieves a specific published or unpublished offer. The unique identifier of the offer (<strong>offerId</strong>) is passed in at the end of the call URI.<p>The <code>authorization</code> header is the only required HTTP header for this call. See the <strong>HTTP request headers</strong> section for more information.</p>",
         "operationId": "getOffer",
         "parameters": [
@@ -4759,9 +4685,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call updates an existing offer. An existing offer may be in published state (active eBay listing), or in an unpublished state and yet to be published with the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer\" target=\"_blank\">publishOffer</a> call. The unique identifier (<strong>offerId</strong>) for the offer to update is passed in at the end of the call URI. <br><br>The <strong>updateOffer</strong> call does a complete replacement of the existing offer object, so all fields that make up the current offer object are required, regardless of whether their values changed. <br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#offer\" target=\"_blank\">Offer fields</a> for a list of fields required to publish an offer.</p></span></div><br>Other information that is required before an unpublished offer can be published or before a published offer can be revised include: <ul><li>Inventory location</li> <li>Offer price</li> <li>Available quantity</li> <li>eBay listing category</li>  <li>Referenced listing policy profiles to set payment, return, and fulfillment values/settings</li> </ul> <p><span class=\"tablenote\"><strong>Note:</strong> Though the <strong>includeCatalogProductDetails</strong> parameter is not required to be submitted in the request, the parameter defaults to <code>true</code> if omitted from both the <strong>updateOffer</strong> and the <strong>createOffer</strong> calls. If a value is specified in the <strong>updateOffer</strong> call, this value will be used.</span><br><span class=\"tablenote\"><b>Note:</b> In addition to the <code>authorization</code> header, which is required for all Inventory API calls, this call also requires the <code>Content-Type</code> and <code>Content-Language</code> headers.</span><br><span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span></p> <p>For published offers, the <strong>listingDescription</strong> field is also required to update the offer/eBay listing. For unpublished offers, this field is not necessarily required unless it is already set for the unpublished offer.</p>",
         "operationId": "updateOffer",
         "parameters": [
@@ -5419,16 +5343,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "If used against an unpublished offer, this call will permanently delete that offer. In the case of a published offer (or live eBay listing), a successful call will either end the single-variation listing associated with the offer, or it will remove that product variation from the eBay listing and also automatically remove that product variation from the inventory item group. In the case of a multiple-variation listing, the <strong>deleteOffer</strong> will not remove the product variation from the listing if that variation has one or more sales. If that product variation has one or more sales, the seller can alternately just set the available quantity of that product variation to <code>0</code>, so it is not available in the eBay search or View Item page, and then the seller can remove that product variation from the inventory item group at a later time.",
         "operationId": "deleteOffer",
         "parameters": [
@@ -5499,18 +5419,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/offer/get_listing_fees": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call is used to retrieve the expected listing fees for up to 250 unpublished offers. An array of one or more <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeywithid.offerid\" target=\"_blank\">>offerId</a> values are passed in under the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeyswithid.offers\" target=\"_blank\">offers</a> container.<br><br>In the response payload, all listing fees are grouped by eBay marketplace, and listing fees per offer are not shown. A <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.feesummary.fees\" target=\"_blank\">fees</a> container will be returned for each eBay marketplace where the seller is selling the products associated with the specified offers. <br><br>Errors will occur if the seller passes in <strong>offerIds</strong> that represent published offers, so this call should be made before the seller publishes offers with the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer\" target=\"_blank\">publishOffer</a>.",
         "operationId": "getListingFees",
         "parameters": [
@@ -5615,9 +5531,7 @@
     },
     "/offer/{offerId}/publish": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "<span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br>This call is used to convert an unpublished offer into a published offer, or live eBay listing. The unique identifier of the offer (<strong>offerId</strong>) is passed in at the end of the call URI.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling the create or update methods, but become required when publishing the offer to create active listings. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#offer\" target=\"_blank\">Offer fields</a> for a list of fields required to publish an offer.</p></span></div><br>For those who prefer to publish multiple offers (up to 25 at a time) with one call, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-bulkpublishoffer\" target=\"_blank\">bulkPublishOffer</a> method can be used. In the case of a multiple-variation listing, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishofferbyinventoryitemgroup\" target=\"_blank\">publishOfferByInventoryItemGroup</a> call should be used instead, as this call will convert all unpublished offers associated with an inventory item group into a multiple-variation listing.",
         "operationId": "publishOffer",
         "parameters": [
@@ -6189,18 +6103,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/offer/publish_by_inventory_item_group": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "<span class=\"tablenote\"><strong>Note:</strong> Please note that any eBay listing created using the Inventory API cannot be revised or relisted using the Trading API calls.</span><br><span class=\"tablenote\"><strong>Note:</strong> Each listing can be revised up to 250 times in one calendar day. If this revision threshold is reached, the seller will be blocked from revising the item until the next calendar day.</span><br>This call is used to convert all unpublished offers associated with an inventory item group into an active, multiple-variation listing.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling the create or update methods, but become required when publishing the offer to create active listings. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#offer\" target=\"_blank\">Offer fields</a> for a list of fields required to publish an offer.</p></span></div><br>The unique identifier of the inventory item group (<a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishofferbyinventoryitemgroup.publishbyinventoryitemgrouprequest.inventoryitemgroupkey\" target=\"_blank\">inventoryItemGroupKey</a>) is passed in the request payload. All inventory items and their corresponding offers in the inventory item group must be valid (meet all requirements) for the <strong>publishOfferByInventoryItemGroup</strong> call to be completely successful. For any inventory items in the group that are missing required data or have no corresponding offers, the <strong>publishOfferByInventoryItemGroup</strong> will create a new multiple-variation listing, but any inventory items with missing required data/offers will not be in the newly-created listing. If any inventory items in the group to be published have invalid data, or one or more of the inventory items have conflicting data with one another, the <strong>publishOfferByInventoryItemGroup</strong> call will fail. Be sure to check for any error or warning messages in the call response for any applicable information about one or more inventory items/offers having issues.",
         "operationId": "publishOfferByInventoryItemGroup",
         "parameters": [
@@ -6769,18 +6679,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/offer/{offerId}/withdraw": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call is used to end a single-variation listing that is associated with the specified offer. This call is used in place of the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-deleteoffer\" target=\"_blank\">deleteOffer</a> call if the seller only wants to end the listing associated with the offer but does not want to delete the offer object. With this call, the offer object remains, but it goes into the unpublished state, and will require a <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer\" target=\"_blank\">publishOffer</a> call to relist the offer.<br><br>To end a multiple-variation listing that is associated with an inventory item group, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-withdrawofferbyinventoryitemgroup\" target=\"_blank\">withdrawOfferByInventoryItemGroup</a> method can be used. This call only ends the multiple-variation listing associated with an inventory item group but does not delete the inventory item group object, nor does it delete any of the offers associated with the inventory item group, but instead all of these offers go into the unpublished state.",
         "operationId": "withdrawOffer",
         "parameters": [
@@ -6872,18 +6778,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/offer/withdraw_by_inventory_item_group": {
       "post": {
-        "tags": [
-          "offer"
-        ],
+        "tags": ["offer"],
         "description": "This call is used to end a multiple-variation eBay listing that is associated with the specified inventory item group. This call only ends multiple-variation eBay listing associated with the inventory item group but does not delete the inventory item group object. Similarly, this call also does not delete any of the offers associated with the inventory item group, but instead all of these offers go into the unpublished state. If the seller wanted to relist the multiple-variation eBay listing, they could use the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-offer-publishofferbyinventoryitemgroup\" target=\"_blank\">publishOfferByInventoryItemGroup</a> method.",
         "operationId": "withdrawOfferByInventoryItemGroup",
         "parameters": [
@@ -6965,18 +6867,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/location/{merchantLocationKey}": {
       "get": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "This call retrieves all defined details of the inventory location that is specified by the <b>merchantLocationKey</b> path parameter.<br><br>A successful call will return an HTTP status value of <code>200 OK</code>.",
         "operationId": "getInventoryLocation",
         "parameters": [
@@ -7067,9 +6965,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "Use this call to create a new inventory location. In order to create and publish an offer (and create an eBay listing), a seller must have at least one location, as every offer must be associated with at least one location.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>Publish offer note: Fields may be optional or conditionally required when calling this method, but become required when publishing the offer to create an active listing. For this method, see <a href=\"/api-docs/sell/static/inventory/publishing-offers.html#location \" target=\"_blank\">Location fields</a> for a list of fields required to publish an offer.</p></span></div><br>Upon first creating an inventory location, only a seller-defined location identifier and a physical location is required, and once set, these values can not be changed. The unique identifier value (<a href=\"/develop/api/sell/inventory_api#sell-inventory_api-location-getinventorylocations.inventorylocationresponse.merchantlocationkey\" target=\"_blank\">merchantLocationKey</a>) is passed in at the end of the call URI. This <strong>merchantLocationKey</strong> value will be used in other Inventory Location calls to identify the location to perform an action against.<br><br>When creating an inventory location, the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-location-createinventorylocation.inventorylocationfull.locationtypes\" target=\"_blank\">locationTypes</a> can be specified to define the function of a location. At this time, the following <strong>locationTypes</strong> are supported:<ul><li><b>Fulfillment center</b> locations are used by sellers selling products through the Multi-warehouse program to get improved estimated delivery dates on their listings. A full address is required when creating a fulfillment center location, as well as the <b>fulfillmentCenterSpecifications</b> of the location. For more information on using the fulfillment center location type to get improved delivery dates, see <a href=\"/api-docs/sell/static/inventory/multi-warehouse-program.html\" target=\"_blank \">Multi-warehouse program</a>.</li><li><b>Warehouse</b> locations are used for traditional shipping. A full street address is not needed, but the <b>postalCode</b> and <b>country</b> OR <b>city</b>, <b>stateOrProvince</b>, and <b>country</b> of the location must be provided.</li></ul><br>Note that all inventory locations are \"enabled\" by default when they are created, and you must specifically disable them (by passing in a value of <code>DISABLED</code> in the <strong>merchantLocationStatus</strong> field) if you want them to be set to the disabled state. The seller's inventory cannot be loaded to inventory locations in the disabled state.<br><br>Unless one or more errors and/or warnings occur with the call, there is no response payload for this call. A successful call will return an HTTP status value of <code>204 No Content</code>.",
         "operationId": "createInventoryLocation",
         "parameters": [
@@ -7183,16 +7079,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "This call deletes the inventory location that is specified in the <strong>merchantLocationKey</strong> path parameter. Note that deleting a location will not affect any active eBay listings associated with the deleted location, but the seller will not be able modify the offers associated with the location once it is deleted.</p><span class=\"tablenote\"><b>Note:</b> Deletion is not currently supported for fulfillment center locations, as location mappings will still be retained despite the location being deleted. Instead, fulfillment center locations should be disabled using the <a href=\"/develop/api/sell/inventory_api#sell-inventory_api-location-disableinventorylocation\" target=\"_blank\">disableInventoryLocation</a> method.</span><br>Unless one or more errors and/or warnings occur with the call, there is no response payload for this call. A successful call will return an HTTP status value of <code>200 OK</code>.",
         "operationId": "deleteInventoryLocation",
         "parameters": [
@@ -7278,18 +7170,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/location/{merchantLocationKey}/disable": {
       "post": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "This call disables the inventory location that is specified in the <strong>merchantLocationKey</strong> path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.</p><p>A successful call will return an HTTP status value of <code>200 OK</code>.",
         "operationId": "disableInventoryLocation",
         "parameters": [
@@ -7377,18 +7265,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/location/{merchantLocationKey}/enable": {
       "post": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "This call enables a disabled inventory location that is specified in the <strong>merchantLocationKey</strong> path parameter. Once a disabled location is enabled, sellers can start loading/modifying inventory to that location.<br><br>A successful call will return an HTTP status value of <code>200 OK</code>.",
         "operationId": "enableInventoryLocation",
         "parameters": [
@@ -7476,18 +7360,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/location": {
       "get": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "This call retrieves all defined details for every inventory location associated with the seller's account. There are no required parameters for this call and no request payload. However, there are two optional query parameters, <strong>limit</strong> and <strong>offset</strong>. The <strong>limit</strong> query parameter sets the maximum number of locations returned on one page of data, and the <strong>offset</strong> query parameter specifies the page of data to return. These query parameters are discussed more in the <strong>URI parameters</strong> table below. <p>The <code>authorization</code> HTTP header is the only required request header for this call.<br><br>A successful call will return an HTTP status value of <code>200 OK</code>.",
         "operationId": "getInventoryLocations",
         "parameters": [
@@ -7567,9 +7447,7 @@
     },
     "/location/{merchantLocationKey}/update_location_details": {
       "post": {
-        "tags": [
-          "location"
-        ],
+        "tags": ["location"],
         "description": "Use this call to update location details for an existing inventory location. Specify the inventory location you want to update using the <b>merchantLocationKey</b> path parameter. <p>You can update the following text-based fields: <strong>name</strong>, <strong>phone</strong>, <strong>timeZoneId</strong>, <strong>geoCoordinates</strong>, <strong>fulfillmentCenterSpecifications</strong>, <strong>locationTypes</strong>, <strong>locationWebUrl</strong>, <strong>locationInstructions</strong> and <strong>locationAdditionalInformation</strong> any number of times for any location type.</p> <p>For warehouse inventory locations, address fields can be updated any number of times. Address fields <b>cannot</b> be updated for fulfillment center locations. However, if any address fields were omitted during the <b>createInventoryLocation</b> call, they can be added through this method.<br><span class=\"tablenote\"><b>Note:</b> When updating a warehouse location to a fulfillment center, sellers can update any of the address fields a single time during the same call used to make this update. After this, they can no longer be updated.</span><p>Whatever text is passed in for these fields in an <strong>updateInventoryLocation</strong> call will replace the current text strings defined for these fields.</p><p>Unless one or more errors and/or warnings occurs with the call, there is no response payload for this call. A successful call will return an HTTP status value of <code>204 No Content</code>.",
         "operationId": "updateInventoryLocation",
         "parameters": [
@@ -7688,9 +7566,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
@@ -7700,10 +7576,7 @@
     "schemas": {
       "Address": {
         "type": "object",
-        "required": [
-          "country",
-          "stateOrProvince"
-        ],
+        "required": ["country", "stateOrProvince"],
         "properties": {
           "addressLine1": {
             "type": "string",
@@ -7790,11 +7663,7 @@
       "AvailabilityTypeEnum": {
         "type": "object",
         "description": "<b>Deprecated.</b> Do not use as STORE location types are no longer supported.",
-        "enum": [
-          "IN_STOCK",
-          "OUT_OF_STOCK",
-          "SHIP_TO_STORE"
-        ],
+        "enum": ["IN_STOCK", "OUT_OF_STOCK", "SHIP_TO_STORE"],
         "deprecated": true
       },
       "AvailabilityWithAll": {
@@ -7848,9 +7717,7 @@
       },
       "BulkEbayOfferDetailsWithKeys": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "type": "array",
@@ -7864,9 +7731,7 @@
       },
       "BulkGetInventoryItem": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "type": "array",
@@ -7880,9 +7745,7 @@
       },
       "BulkGetInventoryItemResponse": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -7896,9 +7759,7 @@
       },
       "BulkInventoryItem": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "type": "array",
@@ -7912,9 +7773,7 @@
       },
       "BulkInventoryItemResponse": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -7928,9 +7787,7 @@
       },
       "BulkMigrateListing": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "type": "array",
@@ -7944,9 +7801,7 @@
       },
       "BulkMigrateListingResponse": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -7960,9 +7815,7 @@
       },
       "BulkOffer": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "type": "array",
@@ -7976,9 +7829,7 @@
       },
       "BulkOfferResponse": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -7992,9 +7843,7 @@
       },
       "BulkPriceQuantity": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "type": "array",
@@ -8008,9 +7857,7 @@
       },
       "BulkPriceQuantityResponse": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -8024,9 +7871,7 @@
       },
       "BulkPublishResponse": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -8054,10 +7899,7 @@
       },
       "Compatibility": {
         "type": "object",
-        "required": [
-          "compatibleProducts",
-          "sku"
-        ],
+        "required": ["compatibleProducts", "sku"],
         "properties": {
           "compatibleProducts": {
             "type": "array",
@@ -8578,15 +8420,7 @@
       "DayOfWeekEnum": {
         "type": "object",
         "description": "An enumerated type defining the days of the week. This type is used by the <b>weeklySchedule</b> container to specify cut-off hours for a fulfillment center. | - **MONDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Monday. - **TUESDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Tuesday. - **WEDNESDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Wednesday. - **THURSDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Thursday. - **FRIDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Friday. - **SATURDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Saturday. - **SUNDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Sunday.",
-        "enum": [
-          "MONDAY",
-          "TUESDAY",
-          "WEDNESDAY",
-          "THURSDAY",
-          "FRIDAY",
-          "SATURDAY",
-          "SUNDAY"
-        ]
+        "enum": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
       },
       "Dimension": {
         "type": "object",
@@ -8742,9 +8576,7 @@
       },
       "EbayOfferDetailsWithId": {
         "type": "object",
-        "required": [
-          "includeCatalogProductDetails"
-        ],
+        "required": ["includeCatalogProductDetails"],
         "properties": {
           "availableQuantity": {
             "type": "integer",
@@ -8829,12 +8661,7 @@
       },
       "EbayOfferDetailsWithKeys": {
         "type": "object",
-        "required": [
-          "format",
-          "includeCatalogProductDetails",
-          "marketplaceId",
-          "sku"
-        ],
+        "required": ["format", "includeCatalogProductDetails", "marketplaceId", "sku"],
         "properties": {
           "availableQuantity": {
             "type": "integer",
@@ -9106,10 +8933,7 @@
       },
       "Fee": {
         "type": "object",
-        "required": [
-          "amount",
-          "feeType"
-        ],
+        "required": ["amount", "feeType"],
         "properties": {
           "amount": {
             "description": "This dollar value in this container is the actual dollar value of the listing fee type specified in the <strong>feeType</strong> field.",
@@ -9128,10 +8952,7 @@
       },
       "FeeSummary": {
         "type": "object",
-        "required": [
-          "fees",
-          "marketplaceId"
-        ],
+        "required": ["fees", "marketplaceId"],
         "properties": {
           "fees": {
             "type": "array",
@@ -9156,9 +8977,7 @@
       },
       "FeesSummaryResponse": {
         "type": "object",
-        "required": [
-          "feeSummaries"
-        ],
+        "required": ["feeSummaries"],
         "properties": {
           "feeSummaries": {
             "type": "array",
@@ -9189,10 +9008,7 @@
       "FormatTypeEnum": {
         "type": "object",
         "description": "This enumeration type is used to indicate the listing format of the offer.<br><br><span class=\"tablenote\"><strong>Note:</strong> When creating an <i>auction</i> offer, one of the available quantities for the inventory item are reserved for the auction offer. If the offer ends without a bid, the allocated quantity will be released and available for fixed-price offers.</span> | - **AUCTION**: This enumeration value indicates that the listing format of the offer is auction. - **FIXED_PRICE**: This enumeration value indicates that the listing format of the offer is fixed-price.",
-        "enum": [
-          "AUCTION",
-          "FIXED_PRICE"
-        ]
+        "enum": ["AUCTION", "FIXED_PRICE"]
       },
       "FulfillmentCenterSpecifications": {
         "type": "object",
@@ -9227,17 +9043,11 @@
           }
         },
         "description": "The seller-defined Stock-Keeping Unit (SKU) of each inventory item that the user wants to retrieve is passed in the request of the <strong>bulkGetInventoryItem</strong> method.",
-        "required": [
-          "sku"
-        ]
+        "required": ["sku"]
       },
       "GetInventoryItemResponse": {
         "type": "object",
-        "required": [
-          "inventoryItem",
-          "sku",
-          "statusCode"
-        ],
+        "required": ["inventoryItem", "sku", "statusCode"],
         "properties": {
           "errors": {
             "type": "array",
@@ -9347,10 +9157,7 @@
       },
       "InventoryItemGroup": {
         "type": "object",
-        "required": [
-          "inventoryItemGroupKey",
-          "variantSKUs"
-        ],
+        "required": ["inventoryItemGroupKey", "variantSKUs"],
         "properties": {
           "aspects": {
             "type": "string",
@@ -9402,9 +9209,7 @@
       },
       "InventoryItemListing": {
         "type": "object",
-        "required": [
-          "sku"
-        ],
+        "required": ["sku"],
         "properties": {
           "offerId": {
             "type": "string",
@@ -9419,11 +9224,7 @@
       },
       "InventoryItemResponse": {
         "type": "object",
-        "required": [
-          "locale",
-          "sku",
-          "statusCode"
-        ],
+        "required": ["locale", "sku", "statusCode"],
         "properties": {
           "errors": {
             "type": "array",
@@ -9457,10 +9258,7 @@
       },
       "InventoryItemWithSkuLocale": {
         "type": "object",
-        "required": [
-          "locale",
-          "sku"
-        ],
+        "required": ["locale", "sku"],
         "properties": {
           "availability": {
             "description": "This container is used to specify the quantity of the inventory item that are available for purchase. <br><br>Availability data must also be passed if an inventory item is being updated and availability data already exists for that inventory item.<br><br>Since an inventory item must have specified quantity before being published in an offer, this container is always returned in the 'Get' calls for SKUs that are part of a published offer. If a SKU is not part of a published offer, this container will only be returned if set for the inventory item. ",
@@ -9502,9 +9300,7 @@
       },
       "InventoryItemWithSkuLocaleGroupKeys": {
         "type": "object",
-        "required": [
-          "locale"
-        ],
+        "required": ["locale"],
         "properties": {
           "availability": {
             "description": "This container shows the quantity of the inventory item that is available for purchase if the item will be shipped to the buyer.",
@@ -9553,9 +9349,7 @@
       },
       "InventoryItemWithSkuLocaleGroupid": {
         "type": "object",
-        "required": [
-          "locale"
-        ],
+        "required": ["locale"],
         "description": "This type is used to provide details of a single inventory item.",
         "properties": {
           "availability": {
@@ -9611,13 +9405,7 @@
       },
       "InventoryItems": {
         "type": "object",
-        "required": [
-          "href",
-          "inventoryItems",
-          "limit",
-          "size",
-          "total"
-        ],
+        "required": ["href", "inventoryItems", "limit", "size", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -9720,10 +9508,7 @@
       },
       "InventoryLocationFull": {
         "type": "object",
-        "required": [
-          "location",
-          "phone"
-        ],
+        "required": ["location", "phone"],
         "properties": {
           "location": {
             "description": "This required container is used to set the physical address and geographical coordinates of a warehouse or fulfillment center inventory location. A warehouse location only requires the postal code and country OR city, province/state, and country, and does not require a full street address. However, the seller may still supply a full street address for a warehouse location. A complete address (<b>addressLine1</b>, <b>city</b>, <b>stateOrProvince</b>, <b>postalCode</b>, and <b>country</b>) is required for fulfillment center locations.<br><br><span class=\"tablenote\"><b>Note:</b> For fulfillment center locations, the <b>addressLine1</b>, <b>stateOrProvince</b>, <b>country</b> and <b>postalCode</b> fields cannot be changed once they have been set, though they can be added through the <strong>updateInventoryLocation</strong> method if they were omitted during location creation.</span>",
@@ -9869,12 +9654,7 @@
       "LengthUnitOfMeasureEnum": {
         "type": "object",
         "description": "This enumeration type is used to specify/indicate the unit of measurement with which the dimensions of the shipping package are being measured. | - **INCH**: This enumeration value indicates that the dimensions of the shipping package is being measured in inches. - **FEET**: This enumeration value indicates that the dimensions of the shipping package is being measured in feet. - **CENTIMETER**: This enumeration value indicates that the dimensions of the shipping package is being measured in centimeters. - **METER**: This enumeration value indicates that the dimensions of the shipping package is being measured in meters.",
-        "enum": [
-          "INCH",
-          "FEET",
-          "CENTIMETER",
-          "METER"
-        ]
+        "enum": ["INCH", "FEET", "CENTIMETER", "METER"]
       },
       "ListingDetails": {
         "type": "object",
@@ -9902,16 +9682,7 @@
       "ListingDurationEnum": {
         "type": "object",
         "description": "This enumerated type defines listing duration periods.<br><br><span class=\"tablenote\"><strong>Note:</strong> The <code>GTC</code> value is valid and applicable only to fixed-price listings; the <code>DAYS_nn</code> values are applicable to auction listings.</span> | - **DAYS_1**: This enum value indicates that the auction listing offer is valid for 1 day, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **DAYS_3**: This enum value indicates that the auction listing offer is valid for 3 days, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **DAYS_5**: This enum value indicates that the auction listing offer is valid for 5 days, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **DAYS_7**: This enum value indicates that the auction listing offer is valid for 7 days, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **DAYS_10**: This enum value indicates that the auction listing offer is valid for 10 days, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **DAYS_21**: This enum value indicates that the auction listing offer is valid for 21 days, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **DAYS_30**: This enum value indicates that the auction listing offer is valid for 30 days, after which time unsold inventory will move to the common pool that is shared between active fixed-price listings and new offers. - **GTC**: This enum value indicates that the listing is a fixed-price offer. 'GTC' stands for Good 'Til Cancelled, which means that a fixed-price listing will remain active until the seller cancels/ends the listing. 'GTC' listings are automatically renewed every calendar month. <br /><br />For example, if a GTC listing is created July 5, the next monthly renewal date will be August 5. If a GTC listing is created on the 31st of the month, but the following month only has 30 days, the renewal will happen on the 30th in the following month. Finally, if a GTC listing is created on January 29-31, the renewal will happen on February 28th (or 29th during a 'Leap Year'). <br /><br /><strong>Note</strong>: The GTC value is currently the only supported listing duration for fixed-price litings.",
-        "enum": [
-          "DAYS_1",
-          "DAYS_3",
-          "DAYS_5",
-          "DAYS_7",
-          "DAYS_10",
-          "DAYS_21",
-          "DAYS_30",
-          "GTC"
-        ]
+        "enum": ["DAYS_1", "DAYS_3", "DAYS_5", "DAYS_7", "DAYS_10", "DAYS_21", "DAYS_30", "GTC"]
       },
       "ListingPolicies": {
         "type": "object",
@@ -9968,14 +9739,7 @@
       "ListingStatusEnum": {
         "type": "object",
         "description": "This enumeration type is used to indicate the status of the eBay listing that is associated with the corresponding offer. | - **ACTIVE**: This enumeration value indicates that the eBay listing associated with the offer is active. - **OUT_OF_STOCK**: This enumeration value indicates that the eBay listing associated with the offer is still active, but that the product is currently out-of-stock. If a single-variation listing is out-of-stock, that listing will be kept alive but hidden from search. If a variation inside a multiple-variation listing is out-of-stock, only that variation is hidden, but the listing remains active and discoverable. - **INACTIVE**: This enumeration value indicates that the eBay listing associated with the offer is currently inactive. - **ENDED**: This enumeration value indicates that the eBay listing associated with the offer has ended. - **EBAY_ENDED**: This enumeration value indicates that the eBay customer service has administratively ended the eBay listing associated with the offer. - **NOT_LISTED**: This enumeration value indicates that the eBay listing associated with the offer has yet to be listed.",
-        "enum": [
-          "ACTIVE",
-          "OUT_OF_STOCK",
-          "INACTIVE",
-          "ENDED",
-          "EBAY_ENDED",
-          "NOT_LISTED"
-        ]
+        "enum": ["ACTIVE", "OUT_OF_STOCK", "INACTIVE", "ENDED", "EBAY_ENDED", "NOT_LISTED"]
       },
       "LocaleEnum": {
         "type": "object",
@@ -10010,10 +9774,7 @@
       },
       "Location": {
         "type": "object",
-        "required": [
-          "address",
-          "locationId"
-        ],
+        "required": ["address", "locationId"],
         "properties": {
           "address": {
             "description": "The <strong>address</strong> container is always returned in <strong>getInventoryLocation</strong>/<strong>getInventoryLocations</strong> calls. Except in the case of a fulfillment center location, a full address is not a requirement when setting up an inventory location.",
@@ -10032,9 +9793,7 @@
       },
       "LocationAvailabilityDetails": {
         "type": "object",
-        "required": [
-          "merchantLocationKey"
-        ],
+        "required": ["merchantLocationKey"],
         "properties": {
           "merchantLocationKey": {
             "type": "string",
@@ -10045,9 +9804,7 @@
       },
       "LocationDetails": {
         "type": "object",
-        "required": [
-          "address"
-        ],
+        "required": ["address"],
         "properties": {
           "address": {
             "description": "This required container sets the physical address of an inventory location. Except in the case of a fulfillment center location, a full address is not a requirement when setting up a location. For warehouse locations, the fields required in this container are either of the following sets:<ul><li><b>city</b>, <b>stateOrProvince</b>, and <b>country</b></li><li><b>postalCode</b> and <b>country</b></li></ul>",
@@ -10062,9 +9819,7 @@
       },
       "LocationMapping": {
         "type": "object",
-        "required": [
-          "locations"
-        ],
+        "required": ["locations"],
         "properties": {
           "locations": {
             "type": "array",
@@ -10210,9 +9965,7 @@
       },
       "MigrateListing": {
         "type": "object",
-        "required": [
-          "listingId"
-        ],
+        "required": ["listingId"],
         "properties": {
           "listingId": {
             "type": "string",
@@ -10223,12 +9976,7 @@
       },
       "MigrateListingResponse": {
         "type": "object",
-        "required": [
-          "inventoryItems",
-          "listingId",
-          "marketplaceId",
-          "statusCode"
-        ],
+        "required": ["inventoryItems", "listingId", "marketplaceId", "statusCode"],
         "properties": {
           "errors": {
             "type": "array",
@@ -10274,11 +10022,7 @@
       "MinimumAdvertisedPriceHandlingEnum": {
         "type": "object",
         "description": "This type is used to control how/when the Minimum Advertised Price is shown for an offer. The Minimum Advertised Price (MAP) feature is only available on the US site. | - **NONE**: This enumeration value is used if the seller does not wish to include the Minimum Advertised Price in the offer. - **PRE_CHECKOUT**: This enumeration value is used if the seller wish to dispay the Minimum Advertised Price to prospective buyers prior to checkout. - **DURING_CHECKOUT**: This enumeration value is used if the seller wish to dispay the Minimum Advertised Price after the buyer already commits to buy the item.",
-        "enum": [
-          "NONE",
-          "PRE_CHECKOUT",
-          "DURING_CHECKOUT"
-        ]
+        "enum": ["NONE", "PRE_CHECKOUT", "DURING_CHECKOUT"]
       },
       "NameValueList": {
         "type": "object",
@@ -10296,9 +10040,7 @@
       },
       "OfferKeyWithId": {
         "type": "object",
-        "required": [
-          "offerId"
-        ],
+        "required": ["offerId"],
         "properties": {
           "offerId": {
             "type": "string",
@@ -10319,9 +10061,7 @@
           }
         },
         "description": "This type is used by the base request payload of the <strong>getListingFees</strong> call.",
-        "required": [
-          "offers"
-        ]
+        "required": ["offers"]
       },
       "OfferPriceQuantity": {
         "type": "object",
@@ -10361,10 +10101,7 @@
       },
       "OfferResponseWithListingId": {
         "type": "object",
-        "required": [
-          "offerId",
-          "statusCode"
-        ],
+        "required": ["offerId", "statusCode"],
         "properties": {
           "errors": {
             "type": "array",
@@ -10398,12 +10135,7 @@
       },
       "OfferSkuResponse": {
         "type": "object",
-        "required": [
-          "format",
-          "marketplaceId",
-          "sku",
-          "statusCode"
-        ],
+        "required": ["format", "marketplaceId", "sku", "statusCode"],
         "properties": {
           "errors": {
             "type": "array",
@@ -10446,20 +10178,11 @@
       "OfferStatusEnum": {
         "type": "object",
         "description": "This enumeration type is used to indicate the current status of the offer (published or unpublished). | - **PUBLISHED**: This enumeration value indicates that the offer is in the published state, and is a part of a single or multiple-variation eBay listing. For published offers, more information on the eBay listing, including the listing ID and the listing status, can be found in the listing container. - **UNPUBLISHED**: This enumeration value indicates that the offer is in the unpublished state and has yet to be converted to an active eBay listing.",
-        "enum": [
-          "PUBLISHED",
-          "UNPUBLISHED"
-        ]
+        "enum": ["PUBLISHED", "UNPUBLISHED"]
       },
       "Offers": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offers",
-          "size",
-          "total"
-        ],
+        "required": ["href", "limit", "offers", "size", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -10617,9 +10340,7 @@
       },
       "PriceQuantity": {
         "type": "object",
-        "required": [
-          "sku"
-        ],
+        "required": ["sku"],
         "properties": {
           "offers": {
             "type": "array",
@@ -10641,10 +10362,7 @@
       },
       "PriceQuantityResponse": {
         "type": "object",
-        "required": [
-          "sku",
-          "statusCode"
-        ],
+        "required": ["sku", "statusCode"],
         "properties": {
           "errors": {
             "type": "array",
@@ -10712,10 +10430,7 @@
       },
       "Product": {
         "type": "object",
-        "required": [
-          "description",
-          "title"
-        ],
+        "required": ["description", "title"],
         "properties": {
           "aspects": {
             "type": "string",
@@ -10853,10 +10568,7 @@
       },
       "PublishByInventoryItemGroupRequest": {
         "type": "object",
-        "required": [
-          "inventoryItemGroupKey",
-          "marketplaceId"
-        ],
+        "required": ["inventoryItemGroupKey", "marketplaceId"],
         "properties": {
           "inventoryItemGroupKey": {
             "type": "string",
@@ -11008,9 +10720,7 @@
       "ResponsiblePersonTypeEnum": {
         "type": "object",
         "description": "This enumeration type is used to indicate the type of EU Responsible Person associated with a listing. | - **EU_RESPONSIBLE_PERSON**: This enum value indicates the Responsible person is an EU Responsible Person. An EU Responsible Person is crucial for ensuring that products comply with all relevant regulations and safety standards to protect human health.",
-        "enum": [
-          "EU_RESPONSIBLE_PERSON"
-        ]
+        "enum": ["EU_RESPONSIBLE_PERSON"]
       },
       "SameDayShippingCutOffTimes": {
         "type": "object",
@@ -11102,19 +10812,12 @@
       "ShippingServiceTypeEnum": {
         "type": "object",
         "description": "This enumeration type is used to specify/indicate whether the shipping service option whose shipping costs will be overridden is a domestic or an international shipping service. | - **DOMESTIC**: This enumeration value indicates that the shipping service option whose shipping costs will be overridden is a domestic shipping service. - **INTERNATIONAL**: This enumeration value indicates that the shipping service option whose shipping costs will be overridden is an international shipping service.",
-        "enum": [
-          "DOMESTIC",
-          "INTERNATIONAL"
-        ]
+        "enum": ["DOMESTIC", "INTERNATIONAL"]
       },
       "SoldOnEnum": {
         "type": "object",
         "description": "This enumeration type is used to indicate if the product was sold for the price in the <strong>originalRetailPrice</strong> field on an eBay site, or sold for that price by a third-party retailer. This type is only applicable if the seller and listing are eligible to use the Strikethrough Pricing feature, a feature which is limited to the US (core site and Motors), UK, Germany, Canada (English and French versions), France, Italy, and Spain. | - **ON_EBAY**: This enumeration value indicates that the product was sold for the price in the <strong>originalRetailPrice</strong> field on an eBay site. - **OFF_EBAY**: This enumeration value indicates that the product was sold for the <strong>originalRetailPrice</strong> through a third-party retailer. - **ON_AND_OFF_EBAY**: This enumeration value indicates that the product was sold for the <strong>originalRetailPrice</strong> on an eBay site and through a third-party retailer.",
-        "enum": [
-          "ON_EBAY",
-          "OFF_EBAY",
-          "ON_AND_OFF_EBAY"
-        ]
+        "enum": ["ON_EBAY", "OFF_EBAY", "ON_AND_OFF_EBAY"]
       },
       "SpecialHours": {
         "type": "object",
@@ -11154,19 +10857,12 @@
       "StatusEnum": {
         "type": "object",
         "description": "An enumerated type defining the possible states of an inventory location. | - **DISABLED**: This enumeration value indicates that an inventory location is disabled (inventory cannot be loaded to location). - **ENABLED**: This enumeration value indicates that an inventory location is disabled (inventory can be loaded to location).",
-        "enum": [
-          "DISABLED",
-          "ENABLED"
-        ]
+        "enum": ["DISABLED", "ENABLED"]
       },
       "StoreTypeEnum": {
         "type": "object",
         "description": "An enumerated type defining the inventory location types. | - **STORE**: <b>Deprecated.</b> Do not use as STORE location types are no longer supported. - **WAREHOUSE**: This enumeration value indicates the inventory location is a merchant's warehouse. - **FULFILLMENT_CENTER**: This enumeration value indicates the inventory location is a merchant's fulfillment center. <br /><br /><strong>Note</strong>: This location type must be used to take advantage of the Multi-warehouse program to get improved EDD on listing.",
-        "enum": [
-          "STORE",
-          "WAREHOUSE",
-          "FULFILLMENT_CENTER"
-        ]
+        "enum": ["STORE", "WAREHOUSE", "FULFILLMENT_CENTER"]
       },
       "Tax": {
         "type": "object",
@@ -11284,19 +10980,11 @@
       "WeightUnitOfMeasureEnum": {
         "type": "object",
         "description": "This enumerated type is used to indicate what unit of measurement is used to measure the weight of a shipping package. The weight and dimensions of a shipping package are generally required when calculated shipping rates are used, and weight is required if flat-rate shipping is used, but the seller is charging a weight surcharge. | - **POUND**: This enumeration value indicates that the unit of measurement used for measuring the weight of the shipping package is pounds. - **KILOGRAM**: This enumeration value indicates that the unit of measurement used for measuring the weight of the shipping package is kilograms. - **OUNCE**: This enumeration value indicates that the unit of measurement used for measuring the weight of the shipping package is ounces. - **GRAM**: This enumeration value indicates that the unit of measurement used for measuring the weight of the shipping package is grams.",
-        "enum": [
-          "POUND",
-          "KILOGRAM",
-          "OUNCE",
-          "GRAM"
-        ]
+        "enum": ["POUND", "KILOGRAM", "OUNCE", "GRAM"]
       },
       "WithdrawByInventoryItemGroupRequest": {
         "type": "object",
-        "required": [
-          "inventoryItemGroupKey",
-          "marketplaceId"
-        ],
+        "required": ["inventoryItemGroupKey", "marketplaceId"],
         "properties": {
           "inventoryItemGroupKey": {
             "type": "string",

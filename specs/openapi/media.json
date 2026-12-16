@@ -23,15 +23,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/image/create_image_from_file": {
       "post": {
-        "tags": [
-          "image"
-        ],
+        "tags": ["image"],
         "description": "This method uploads a picture file to eBay Picture Services (EPS) using multipart/form-data. <p>All images must comply with eBay's picture requirements, such as dimension and file size restrictions. For more information, see <a href=\"https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370\"  target=\"_blank\">Picture policy</a>. The image formats supported are <strong>JPG</strong>, <strong>GIF</strong>, <strong>PNG</strong>, <strong>BMP</strong>, <strong>TIFF</strong>, <strong>AVIF</strong>, <strong>HEIC</strong>, and <strong>WEBP</strong>. For more information, see <a href=\"/api-docs/sell/static/inventory/managing-image-media.html#image-requirements\" target=\"_blank\">Image requirements</a>.</p><p><span class=\"tablenote\"><strong>Note:</strong> Animated GIF, and multi-page PNG/TIFF files, are not supported. Any animation effect of supported formats will be lost upon upload.</span></p><p>This call does not have a JSON Request payload but uploads the file as form-data. For example:<br /> <pre> image: &quot;sample_picture.jpg&quot; </pre>See <strong>Samples</strong> for information.</p><p><span class=\"tablenote\"><strong>Note:</strong> You must use a <strong>Content-Type</strong> header with its value set to 'multipart/form-data'.</span></p><p>When an EPS image is successfully created, the method returns the HTTP Status Code <code>201 Created</code>. The method also returns the getImage URI in the <strong>Location</strong> response header.</p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span> Make sure to capture the image ID URI returned in the response <a href=\"/develop/guides-v2/using-ebay-restful-apis#responseheaders\" target=\"_blank\">Location header</a> provided in the following format:</p><p><code>https://apim.ebay.com/commerce/media/v1_beta/image/<em>{image_id}</em></code> </p><p>You can capture the entire URI, or just save the <code>{image_id}</code> only. Pass the <code>{image_id}</code> as a path parameter in the <strong><a href=\"/develop/api/sell/media_api#sell-media_api-image-getimage\" >getImage</a></strong> method to return the value needed to associate an image to a listing using the Trading and Inventory APIs.</p></div><p>See <a href=\"/api-docs/sell/static/inventory/managing-image-media.html\" target=\"_blank\">Managing images</a> for additional details.</p><br/>",
         "operationId": "createImageFromFile",
         "parameters": [
@@ -141,9 +137,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ],
         "requestBody": {
@@ -161,9 +155,7 @@
     },
     "/image/create_image_from_url": {
       "post": {
-        "tags": [
-          "image"
-        ],
+        "tags": ["image"],
         "description": "This method uploads a picture to eBay Picture Services (EPS) from the specified URL. Specify the location of the picture on an external web server through the <strong>imageUrl</strong> field. <p>All images must comply with eBay’s picture requirements, such as dimension and file size restrictions. For more information, see <a href=\"https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370\" target=\"_blank\">Picture policy</a>. The image formats supported are <strong>JPG</strong>, <strong>GIF</strong>, <strong>PNG</strong>, <strong>BMP</strong>, <strong>TIFF</strong>, <strong>AVIF</strong>, <strong>HEIC</strong>, and <strong>WEBP</strong>. In addition, the provided URL must be secured using HTTPS (HTTP is not permitted). For more information, see <a href=\"/api-docs/sell/static/inventory/managing-image-media.html#image-requirements\" target=\"_blank\">Image requirements</a>.</p><p><span class=\"tablenote\"><strong>Note:</strong> Animated GIF, and multi-page PNG/TIFF files, are not supported. Any animation effect of supported formats will be lost upon upload.</span></p><p>When an EPS image is successfully created, the method returns the HTTP Status Code <code>201 Created</code>. The method also returns the getImage URI in the <strong>Location</strong> response header.</p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span> Make sure to capture the image ID URI returned in the response <a href=\"/develop/guides-v2/using-ebay-restful-apis#responseheaders\" target=\"_blank\">Location header</a> provided in the following format:</p><p><code>https://apim.ebay.com/commerce/media/v1_beta/image/<em>{image_id}</em></code> </p><p>You can capture the entire URI, or just save the <code>{image_id}</code> only. Pass the <code>{image_id}</code> as a path parameter in the <strong><a href=\"/develop/api/sell/media_api#sell-media_api-image-getimage\" >getImage</a></strong> method to return the value needed to associate an image to a listing using the Trading and Inventory APIs.</p></div><p>See <a href=\"/api-docs/sell/static/inventory/managing-image-media.html\" target=\"_blank\">Managing images</a> for additional details.</p><br/>",
         "operationId": "createImageFromUrl",
         "parameters": [
@@ -283,18 +275,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/image/{image_id}": {
       "get": {
-        "tags": [
-          "image"
-        ],
+        "tags": ["image"],
         "description": "This method retrieves an EPS image URL and its expiration details for the unique identifier specified in the path parameter <strong>image_id</strong>. Use the retrieved EPS image URL to add the image to a listing through the <strong>Inventory API</strong> or the <strong>Trading API</strong>. See <a href=\"/api-docs/sell/static/inventory/managing-image-media.html\"  target=\"_blank\">Managing images</a> for additional details.<br><br><span class=\"tablenote\"><strong>Note:</strong> If a user inputs a valid <strong>image_id</strong> as a path parameter but the EPS image associated with that ID has expired, the call will fail and a <strong>404 Not Found</strong> status code will be returned.</span>",
         "operationId": "getImage",
         "parameters": [
@@ -391,18 +379,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/video": {
       "post": {
-        "tags": [
-          "video"
-        ],
+        "tags": ["video"],
         "description": "This method creates a video resource. When using this method, specify the <strong>title</strong>, <strong>size</strong>, and <strong>classification</strong> of the video resource to be created. <strong>Description</strong> is an optional field for this method.<br /><br /><span class=\"tablenote\"><span style=\"color:#478415\"><strong>Tip:</strong></span> See <a href=\"https://www.ebay.com/help/selling/listings/creating-managing-listings/add-video-to-listing?id=5272#section3\" target=\"_blank\">Adding a video to your listing</a> in the eBay Seller Center for details about video formatting requirements and restrictions, or visit the relevant eBay site help pages for the region in which the listings will be posted.</span><br /><br />When a video resource is successfully created, the method returns the HTTP Status Code <code>201 Created.</code>The method also returns the location response header containing the <strong>video ID</strong>, which you can use to retrieve the video.<br /><br /><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note:</strong></span> There is no ability to edit metadata on videos at this time. There is also no method to delete videos.</span><br>To upload a created video to a created video resource, use the <a href=\"/develop/api/sell/media_api#sell-media_api-video-uploadvideo\" >uploadVideo</a> method.<br><br>",
         "operationId": "createVideo",
         "parameters": [
@@ -542,18 +526,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/video/{video_id}": {
       "get": {
-        "tags": [
-          "video"
-        ],
+        "tags": ["video"],
         "description": "This method retrieves a video's metadata and content given a specified <strong>video ID</strong>. The method returns the <strong>title</strong>, <strong>size</strong>, <strong>classification</strong>, <strong>description</strong>, <strong>video ID</strong>, <strong>playList</strong>, <strong>status</strong>, <strong>status message</strong> (if any), <strong>expiration  date</strong>, and <strong>thumbnail</strong> image of the retrieved video. <p>The video's <strong>title</strong>, <strong>size</strong>, <strong>classification</strong>, and <strong>description</strong> are set using the <a href=\"/develop/api/sell/media_api#sell-media_api-video-createvideo\" >createVideo</a> method.</p> <p>The video's <strong>playList</strong> contains two URLs that link to instances of the streaming video based on the supported protocol.</p><p>The <strong>status</strong> field contains the current status of the video. After a video upload is successfully completed, the video's <strong>status</strong> will show as <code>PROCESSING</code> until the video reaches one of the terminal states of <code>LIVE</code>, <code>BLOCKED</code> or <code>PROCESSING_FAILED</code>.<p> If a video's processing fails, it could be because the file is corrupted, is too large, or its size doesn't match what was provided in the metadata. Refer to the error messages to determine the cause of the video's failure to upload.</p> <p> The <strong>status message</strong> will indicate why a video was blocked from uploading.</p><p>If a video is not being used on an active listing, its <strong>expiration date</strong> is automatically set to 30 days after the video's initial upload.<p>The video's <strong>thumbnail</strong> image is automatically generated when the video is created.",
         "operationId": "getVideo",
         "parameters": [
@@ -650,18 +630,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/video/{video_id}/upload": {
       "post": {
-        "tags": [
-          "video"
-        ],
+        "tags": ["video"],
         "description": "This method associates the specified file with the specified <b>video ID</b> and uploads the input file. After the file has been uploaded the processing of the file begins.<br /><br /><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note:</strong></span> The size of the video to be uploaded must exactly match the size of the video's input stream that was set in the <a href=\"/develop/api/sell/media_api#method-video-createVideo\">createVideo</a> method. If the sizes do not match, the video will not upload successfully.</span><br /><br />When a video is successfully uploaded, it returns the HTTP Status Code <code>200 OK</code>.<br /><br />The status flow is <code>PENDING_UPLOAD</code> > <code>PROCESSING</code> > <code>LIVE</code>,  <code>PROCESSING_FAILED</code>, or <code>BLOCKED</code>. After a video upload is successfully completed, the status will show as <code>PROCESSING</code> until the video reaches one of the terminal states of <code>LIVE</code>, <code>BLOCKED</code>, or <code>PROCESSING_FAILED</code>. If the size information (in bytes) provided is incorrect, the API will throw an error.<br /><br /><span class=\"tablenote\"><span style=\"color:#478415\"><strong>Tip:</strong></span> See <a href=\"https://www.ebay.com/help/selling/listings/creating-managing-listings/add-video-to-listing?id=5272#section3\" target=\"_blank\">Adding a video to your listing</a> in the eBay Seller Center for details about video formatting requirements and restrictions, or visit the relevant eBay site help pages for the region in which the listings will be posted.</span><br /><br />To retrieve an uploaded video, use the <a href=\"/api-docs/commerce/media/resources/video/methods/getVideo\" target=\"_blank\">getVideo</a> method.<br><br>",
         "operationId": "uploadVideo",
         "parameters": [
@@ -870,9 +846,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ],
         "requestBody": {
@@ -889,9 +863,7 @@
     },
     "/document": {
       "post": {
-        "tags": [
-          "document"
-        ],
+        "tags": ["document"],
         "description": "This method stages a document to be uploaded, and requires the type of document to be uploaded, and the language(s) that the document contains. A successful call returns a <strong>documentId</strong> value that is then used as a path parameter in an <a href=\" /develop/api/sell/media_api#sell-media_api-document-uploaddocument\" >uploadDocument</a> call.<p>When a document is successfully created, the method returns the HTTP Status Code <code>201 Created.</code> The method returns <strong>documentId</strong> in the response payload, which you can use to retrieve the document resource. This ID is also returned in the <strong>location</strong> header, for convenience.</p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span> Make sure to capture the document ID value returned in the response payload. This value is required to use the other methods in the <strong>document</strong> resource, and also needed to associate a document to a listing using the Trading and Inventory APIs.</p></div><br><p>To upload a created document, use the document ID returned from this method's response with the <a href=\" /develop/api/sell/media_api#sell-media_api-document-uploaddocument\" >uploadDocument</a> method. See <a href=\"/api-docs/sell/static/inventory/managing-document-media.html\" target=\"_blank\">Managing documents</a> for information on creating, uploading, and adding documents to listings.</p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span>All POST methods in the Media API, including this method, are subject to short-duration rate limits at the user level: 50 requests per 5 seconds.</p></div> ",
         "operationId": "createDocument",
         "servers": [
@@ -982,18 +954,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/document/create_document_from_url": {
       "post": {
-        "tags": [
-          "document"
-        ],
+        "tags": ["document"],
         "description": "This method downloads a document from the provided URL and adds that document to the user's account. This method requires the URL of the document, the type of document to be uploaded, and the language(s) that the document contains. <br><br>When a document is successfully created, the method returns the HTTP Status Code <code>201 Created.</code> The method returns <strong>documentId</strong> in the response payload, which you can use to retrieve the document resource. This ID is also returned in the <strong>location</strong> header, for convenience.</p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span> Make sure to capture the document ID value returned in the response payload. This value is required to use the other methods in the <strong>document</strong> resource, and also needed to associate a document to a listing using the Trading and Inventory APIs.</p></div><br>After creating a document using this method, a <a href=\"/develop/api/sell/media_api#sell-media_api-document-getdocument\" >getDocument</a> call should be made to check for a <strong>documentStatus</strong> of <code>ACCEPTED</code>. Only documents with this status can be added to a listing. See <a href=\"/api-docs/sell/static/inventory/managing-document-media.html\" target=\"_blank\">Managing documents</a> for more information on creating, uploading, and adding documents to listings.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span>All POST methods in the Media API, including this method, are subject to short-duration rate limits at the user level: 50 requests per 5 seconds.</p></div>",
         "operationId": "createDocumentFromUrl",
         "servers": [
@@ -1129,18 +1097,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/document/{document_id}": {
       "get": {
-        "tags": [
-          "document"
-        ],
+        "tags": ["document"],
         "description": "This method retrieves the current <strong>status</strong> and metadata of the specified document.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span> The document ID value returned in the response payload of the <a href=\"/develop/api/sell/media_api#sell-media_api-document-createdocument\">createDocument</a> or the <a href=\"/develop/api/sell/media_api#sell-media_api-document-createdocumentfromurl\">createDocumentFromUrl</a> method is a required input path parameter for this method.</p></div><p>See <a href=\"/api-docs/sell/static/inventory/managing-document-media.html\" target=\"_blank\">Managing documents</a> for additional information.</p>",
         "operationId": "getDocument",
         "servers": [
@@ -1218,18 +1182,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/document/{document_id}/upload": {
       "post": {
-        "tags": [
-          "document"
-        ],
+        "tags": ["document"],
         "description": "This method associates the specified file with the specified document ID and uploads the input file. After the file has been uploaded, the processing of the file begins. Supported file types include .PDF, .JPEG/.JPG, and .PNG, with a maximum file size of 10 MB (10485760 bytes).<br><br><span class=\"tablenote\"><strong>Note:</strong> Animated and multi-page PNG files are not currently supported.</span><br><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note:</strong></span> The document ID value returned in the response of the <a href=\"/develop/api/sell/media_api#sell-media_api-document-createdocument\">createDocument</a> method is a required input path parameter for this method. This value is also returned in the <strong>location</strong> header of the <strong>createDocument</strong> response payload.</span><br>A successful upload returns the HTTP Status Code <code>200 OK</code>.<br><p>See <a href=\"/api-docs/sell/static/inventory/managing-document-media.html\" target=\"_blank\">Managing documents</a> for additional information.</p> <span class=\"tablenote\"><strong>Note:</strong> You must use a <strong>Content-Type</strong> header with its value set to <strong>multipart/form-data</strong>.</p></span></p>This call does not have a JSON Request payload but uploads the file as form-data. For example:<br /> <pre>file: @&quot;/C:/Users/.../drone_user_warranty.pdf&quot;</pre>See <a href=\"/develop/api/sell/media_api#sell-media_api-document-uploadDocument#h2-samples\">Samples</a> for information.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span>All POST methods in the Media API, including this method, are subject to short-duration rate limits at the user level: 50 requests per 5 seconds.</p></div>",
         "operationId": "uploadDocument",
         "servers": [
@@ -1316,18 +1276,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           }
         ]
       }
     },
     "/post_order/document/{document_id}": {
       "get": {
-        "tags": [
-          "post_order"
-        ],
+        "tags": ["post_order"],
         "description": "This method downloads the  file associated with the specified document ID. Access depends on the document’s state:<ul><li>SUBMITTED: Only the document owner can download it </li><li>PUBLISHED: The document is no longer restricted to the owner and can be downloaded by authorized parties involved in the specific post‑order flow based on the <strong>documentUsageType</strong></li></ul><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>This method is currently restricted and requires a special <strong>OAuth scope</strong> not available to all users.</span></p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>After a document is uploaded (but not yet published), its status is <strong>SUBMITTED</strong>. Once its identifier is linked to a post‑order entity through an eBay GraphQL mutation, the status changes to <strong>PUBLISHED</strong>. A post-order entity is part of eBay's order management for activities after purchase (such as returns).</span></p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important! </span></strong></span></span>The document must be in the <strong>SUBMITTED</strong>  or <strong>PUBLISHED</strong> state to be downloadable. All documents (published or submitted) expire and become inaccessible after their expiration date.</p></div>",
         "operationId": "downloadPostOrderDocument",
         "servers": [
@@ -1450,16 +1406,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/commerce.post_order.document"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/commerce.post_order.document"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "post_order"
-        ],
+        "tags": ["post_order"],
         "description": "This method deletes a previously uploaded document by its document ID. Only documents in <strong>SUBMITTED</strong> state can be removed; documents in the <strong>PUBLISHED</strong> state cannot be deleted.<p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>This method is currently restricted and requires a special <strong>OAuth scope</strong> not available to all users.</span></p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>After a document is uploaded (but not yet published), its status is <strong>SUBMITTED</strong>. When its identifier is associated with a post‑order entity through an eBay GraphQL mutation, the status changes to <strong>PUBLISHED</strong>. A post-order entity is part of eBay's order management for activities after purchase (such as returns).</span></p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important! </span></strong></span></span>All documents, whether submitted or published, expire and become inaccessible after their expiration date.</p></div> ",
         "operationId": "removePostOrderDocument",
         "servers": [
@@ -1572,18 +1524,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/commerce.post_order.document"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/commerce.post_order.document"]
           }
         ]
       }
     },
     "/post_order/document": {
       "post": {
-        "tags": [
-          "post_order"
-        ],
+        "tags": ["post_order"],
         "description": "This method uploads a document for post‑order processes (for example, a seller providing a return shipping label).<p> Supported file types include .PDF, .JPEG/.JPG, .BMP, .GIF and .PNG, with a maximum file size of 5&nbsp;MB&nbsp;(5,242,880&nbsp;bytes).<p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>This method is currently restricted and requires a special <strong>OAuth scope</strong> not available to all users.</span></p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Animated and multi-page PNG files are not currently supported. For multi-page content, use PDF. The maximum number of pages allowed varies by the <strong>documentUsageType</strong>.</span></p><p>Send a multipart/form‑data request with:</p><ul><li><strong>file</strong>: the document file, set <code>key: file</code></li><li><strong>documentUsageType</strong>: for example, <code>RETURN_SHIPPING_LABEL</code></li><li><strong>entityType</strong>: for example, <code>RETURNS</code></li><li><strong>entityId</strong>: the unique identifier for the post-order entity</li></ul><p>A successful call returns the HTTP Status Code <strong>201 Created</strong> with the document ID in the <strong>Location header</strong> (no response body is returned). The document’s initial state is <strong>SUBMITTED</strong>. When its identifier is associated with a post-order entity through an eBay GraphQL mutation, the state changes to <strong>PUBLISHED</strong>. </p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>A post-order entity is part of eBay's order management for activities after purchase (such as returns).</span></p><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important! </span></strong></span></span><br><ul><li>Capture and retain the <strong>documentId</strong> in the response's <a href=\"/develop/guides-v2/using-ebay-restful-apis#responseheaders\" target=\"_blank\">Location header</a>. It is required to use the other <strong>post_order</strong> methods and to associate the document with a post-order entity. The location response header contains the URI of the newly created document ID in the format:<br><code> https://apiz.ebay.com/commerce/media/v1_beta/post_order/document/{documentId}</code></li><li>All documents (published or submitted) expire and become inaccessible after their expiration date.</li><li>All <strong>POST</strong> methods in the <strong>Media API</strong>, including this method, are subject to short-duration, user-level rate limits: 50 requests per 5 seconds.</li></ul></p></div>",
         "operationId": "uploadPostOrderDocument",
         "servers": [
@@ -1761,9 +1709,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/commerce.post_order.document"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/commerce.post_order.document"]
           }
         ]
       }
@@ -1774,17 +1720,11 @@
       "Classification": {
         "type": "object",
         "description": "A required metadata field for the <strong>createVideo</strong> method. The only classification option currently is <code>ITEM</code>. | - **ITEM**: The ITEM classification is designated to videos created using the createVideo method. Classification helps associate videos with a seller’s product or store.",
-        "enum": [
-          "ITEM"
-        ]
+        "enum": ["ITEM"]
       },
       "CreateDocumentFromUrlRequest": {
         "type": "object",
-        "required": [
-          "documentType",
-          "documentUrl",
-          "languages"
-        ],
+        "required": ["documentType", "documentUrl", "languages"],
         "properties": {
           "documentType": {
             "description": "The type of the document being created. For example, a <code>USER_GUIDE_OR_MANUAL</code> or a <code>SAFETY_DATA_SHEET</code>.",
@@ -1806,10 +1746,7 @@
       },
       "CreateDocumentRequest": {
         "type": "object",
-        "required": [
-          "documentType",
-          "languages"
-        ],
+        "required": ["documentType", "languages"],
         "properties": {
           "documentType": {
             "description": "The type of the document being uploaded. For example, a <code>USER_GUIDE_OR_MANUAL</code> or a <code>SAFETY_DATA_SHEET</code>.",
@@ -1827,12 +1764,7 @@
       },
       "CreateDocumentResponse": {
         "type": "object",
-        "required": [
-          "documentId",
-          "documentStatus",
-          "documentType",
-          "languages"
-        ],
+        "required": ["documentId", "documentStatus", "documentType", "languages"],
         "properties": {
           "documentId": {
             "type": "string",
@@ -1858,9 +1790,7 @@
       },
       "CreateImageFromUrlRequest": {
         "type": "object",
-        "required": [
-          "imageUrl"
-        ],
+        "required": ["imageUrl"],
         "properties": {
           "imageUrl": {
             "type": "string",
@@ -1871,11 +1801,7 @@
       },
       "CreateVideoRequest": {
         "type": "object",
-        "required": [
-          "classification",
-          "size",
-          "title"
-        ],
+        "required": ["classification", "size", "title"],
         "properties": {
           "classification": {
             "type": "array",
@@ -1920,12 +1846,7 @@
       },
       "DocumentResponse": {
         "type": "object",
-        "required": [
-          "documentId",
-          "documentStatus",
-          "documentType",
-          "languages"
-        ],
+        "required": ["documentId", "documentStatus", "documentType", "languages"],
         "properties": {
           "documentId": {
             "type": "string",
@@ -1956,13 +1877,7 @@
       "DocumentStatusEnum": {
         "type": "string",
         "description": "An enumerated value indicating the status of the document. | - **SUBMITTED**: The document has been uploaded. - **ACCEPTED**: The uploaded document has been accepted and is available to be added to a listing. - **REJECTED**: The uploaded document has been rejected. - **PENDING_UPLOAD**: This is the initial state when the reference to the document has been created. The document is being associated with a document ID and has not been uploaded yet. - **EXPIRED**: The document or reference has expired. This enumerated value is not fully supported and provided here as a reference.",
-        "enum": [
-          "SUBMITTED",
-          "ACCEPTED",
-          "REJECTED",
-          "PENDING_UPLOAD",
-          "EXPIRED"
-        ]
+        "enum": ["SUBMITTED", "ACCEPTED", "REJECTED", "PENDING_UPLOAD", "EXPIRED"]
       },
       "DocumentTypeEnum": {
         "type": "string",
@@ -2095,11 +2010,7 @@
       },
       "ImageResponse": {
         "type": "object",
-        "required": [
-          "expirationDate",
-          "imageUrl",
-          "maxDimensionImageUrl"
-        ],
+        "required": ["expirationDate", "imageUrl", "maxDimensionImageUrl"],
         "properties": {
           "expirationDate": {
             "type": "string",
@@ -2162,10 +2073,7 @@
       "ProtocolEnum": {
         "type": "string",
         "description": "An enumerated type that indicates whether the video streaming protocol is DASH (Dynamic Adaptive Streaming over HTTP) or HLS (HTTP Live Streaming).<br /><br />DASH is also known as MPEG-DASH. It is an internationally accepted protocol for streaming video. It splits a larger media file into much smaller segments.<br /><br />HLS is a format developed by Apple. Rather than deliver a video file all at once, HLS splits it into much smaller segments. Since HLS was developed by Apple, it is the only method of video streaming currently supported on iOS (iPad and iPhone) and is supported natively within its Mac Safari browser. | - **DASH**: The video streaming protocol is DASH (Dynamic Adaptive Streaming over HTTP). - **HLS**: The video streaming protocol is HLS (HTTP Live Streaming).",
-        "enum": [
-          "DASH",
-          "HLS"
-        ]
+        "enum": ["DASH", "HLS"]
       },
       "RejectReasonEnum": {
         "type": "string",
@@ -2243,13 +2151,7 @@
       "VideoStatusEnum": {
         "type": "string",
         "description": "An enumerated value indicating the video's status. The available status values are <code>PENDING_UPLOAD</code>, <code>PROCESSING</code>, <code>PROCESSING_FAILED</code>, <code>BLOCKED</code>, and <code>LIVE</code>. | - **PENDING_UPLOAD**: The video is pending upload. The video is being associated with a video ID and has not been uploaded yet. - **PROCESSING**: After a video upload is successfully completed, the status will show as PROCESSING until the video reaches one of the terminal states of <code>LIVE</code>, <code>BLOCKED</code>, or <code>PROCESSING_FAILED</code>. - **PROCESSING_FAILED**: The video failed to process. If processing fails, it could be because the file is corrupted, is too large, or its size doesn't match what was provided in the metadata. Refer to the error messages to determine the cause of the video's failure to upload. - **BLOCKED**: The video is blocked. A video might be BLOCKED if it contains malware, or if it is blocked by the video moderation feature. - **LIVE**: The video is live. When the status of the video is <code>LIVE</code>, this indicates the file has been processed and uploaded successfully. The <strong>playList</strong> providing URLs for the video in DASH and HLS streaming video protocols will only be generated if the video uploads successfully.",
-        "enum": [
-          "PENDING_UPLOAD",
-          "PROCESSING",
-          "PROCESSING_FAILED",
-          "BLOCKED",
-          "LIVE"
-        ]
+        "enum": ["PENDING_UPLOAD", "PROCESSING", "PROCESSING_FAILED", "BLOCKED", "LIVE"]
       },
       "InputStream": {
         "type": "object"

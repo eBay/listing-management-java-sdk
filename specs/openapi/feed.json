@@ -27,15 +27,11 @@
       "description": "Sandbox server"
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/order_task": {
       "get": {
-        "tags": [
-          "order_task"
-        ],
+        "tags": ["order_task"],
         "description": "This method returns the details and status for an array of order tasks. Rather than using a request payload, it does this through specified input in query parameters, such as <strong>feed_type</strong> or <strong>schedule_id</strong>. Specifying both <strong>feed_type</strong> and <strong>schedule_id</strong> results in an error. Since schedules are based on feed types, you can specify a schedule (<strong>schedule_id</strong>) that returns the needed <strong>feed_type</strong>.<br /><br />If specifying the <strong>feed_type</strong>, limit which order tasks are returned by specifying filters such as the creation date range or period of time using <strong>look_back_days</strong>. <br /><br />If specifying a <strong>schedule_id</strong>, the schedule template (that the <strong>schedule_id</strong> is based on) determines which order tasks are returned (see <strong>schedule_id</strong> for additional information). Each <strong>schedule_id</strong> applies to one <strong>feed_type</strong>.",
         "operationId": "getOrderTasks",
         "parameters": [
@@ -248,12 +244,8 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ],
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"],
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
             "ebay_user_scope": []
@@ -261,9 +253,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "order_task"
-        ],
+        "tags": ["order_task"],
         "description": "This method creates an order download task with filter criteria for the order report. When using this method, specify the <strong>feedType</strong>, <strong>schemaVersion</strong>, and <strong>filterCriteria</strong> for the report. The method returns the <strong>location</strong> response header containing the <strong>getOrderTask</strong> call URI to retrieve the order task you just created. The URL includes the eBay-assigned task ID, which you can use to reference the order task. <br /><br />To retrieve the status of the task, use the <strong>getOrderTask</strong> method to retrieve a single task ID or the <strong>getOrderTasks</strong> method to retrieve multiple order task IDs.<p> <span class=\"tablenote\"><strong>Note:</strong> The scope depends on the feed type. An error message results when an unsupported scope or feed type is specified.</span></p><p>The following contains this method's authorization scope and its corresponding feed type:<ul><li>https://api.ebay.com/oauth/api_scope/sell.fulfillment: LMS_ORDER_REPORT</li></ul> </p><p>For details about how this method is used, see <a href=\"/api-docs/sell/static/feed/general-feed-tasks.html\" target=\"_blank\">General feed types</a> in the Selling Integration Guide. <p> <span class=\"tablenote\"><strong>Note:</strong> At this time, the <strong>createOrderTask</strong> method only supports order creation date filters and not modified order date filters. Do not include the <strong>modifiedDateRange</strong> filter in your request payload.</span></p>",
         "operationId": "createOrderTask",
         "parameters": [
@@ -431,12 +421,8 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ],
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"],
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
             "ebay_user_scope": []
@@ -446,9 +432,7 @@
     },
     "/order_task/{task_id}": {
       "get": {
-        "tags": [
-          "order_task"
-        ],
+        "tags": ["order_task"],
         "description": "This method retrieves the task details and status of the specified task. The input is <strong>task_id</strong>. <p>For details about how this method is used, see <a href=\"/api-docs/sell/static/orders/generating-and-retrieving-order-reports.html\">Working with Order Feeds</a> in the Selling Integration Guide.</p>",
         "operationId": "getOrderTask",
         "parameters": [
@@ -557,12 +541,8 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ],
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"],
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
             "ebay_user_scope": []
@@ -572,9 +552,7 @@
     },
     "/inventory_task": {
       "get": {
-        "tags": [
-          "inventory_task"
-        ],
+        "tags": ["inventory_task"],
         "description": "This method searches for multiple tasks of a specific feed type and includes date filters and pagination.",
         "operationId": "getInventoryTasks",
         "parameters": [
@@ -787,12 +765,8 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"],
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
             "ebay_user_scope": []
@@ -800,9 +774,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "inventory_task"
-        ],
+        "tags": ["inventory_task"],
         "description": "This method creates an inventory-related download task for a specified feed type with optional filter criteria. When using this method, specify the <strong>feedType</strong>. <br/><br/>This method returns the location response header containing the <strong>getInventoryTask</strong> call URI to retrieve the inventory task you just created. The URL includes the eBay-assigned task ID, which you can use to reference the inventory task.<br/><br/>To retrieve the status of the task, use the <strong>getInventoryTask</strong> method to retrieve a single task ID or the <strong>getInventoryTasks</strong> method to retrieve multiple task IDs.<p> <span class=\"tablenote\"><strong>Note:</strong> The scope depends on the feed type. An error message results when an unsupported scope or feed type is specified.</span></p>Presently, this method supports Active Inventory Report. The <strong>ActiveInventoryReport</strong> returns a report that contains price and quantity information for all of the active listings for a specific seller. A seller can use this information to maintain their inventory on eBay.",
         "operationId": "createInventoryTask",
         "parameters": [
@@ -970,12 +942,8 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"],
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
             "ebay_user_scope": []
@@ -985,9 +953,7 @@
     },
     "/inventory_task/{task_id}": {
       "get": {
-        "tags": [
-          "inventory_task"
-        ],
+        "tags": ["inventory_task"],
         "description": "This method retrieves the task details and status of the specified inventory-related task. The input is <strong>task_id</strong>.",
         "operationId": "getInventoryTask",
         "parameters": [
@@ -1096,12 +1062,8 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.inventory"],
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
             "ebay_user_scope": []
@@ -1111,9 +1073,7 @@
     },
     "/schedule": {
       "get": {
-        "tags": [
-          "schedule"
-        ],
+        "tags": ["schedule"],
         "description": "This method retrieves an array containing the details and status of all schedules based on the specified <strong>feed_type</strong>. Use this method to find a schedule if you do not know the <strong>schedule_id</strong>.",
         "operationId": "getSchedules",
         "parameters": [
@@ -1265,19 +1225,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -1295,9 +1249,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "schedule"
-        ],
+        "tags": ["schedule"],
         "description": "This method creates a schedule, which is a subscription to the specified schedule template. A schedule periodically generates a report for the <strong>feedType</strong> specified by the template. Specify the same <strong>feedType</strong> as the <strong>feedType</strong> of the associated schedule template. When creating the schedule, if available from the template, you can specify a preferred trigger hour, day of the week, or day of the month. These and other fields are conditionally available as specified by the template.<p> <span class=\"tablenote\"><strong>Note:</strong> Make sure to include all fields required by the schedule template (<strong>scheduleTemplateId</strong>). Call the <strong>getScheduleTemplate</strong> method (or the <strong>getScheduleTemplates</strong> method), to find out which fields are required or optional. If a field is optional and a default value is provided by the template, the default value will be used if omitted from the payload.</span></p>A successful call returns the location response header containing the <strong>getSchedule</strong> call URI to retrieve the schedule you just created. The URL includes the eBay-assigned schedule ID, which you can use to reference the schedule task. <br /><br />To retrieve the details of the create schedule task, use the <strong>getSchedule</strong> method for a single schedule ID or the <strong>getSchedules</strong> method to retrieve all schedule details for the specified <strong>feed_type</strong>. The number of schedules for each feedType is limited. Error code 160031 is returned when you have reached this maximum.<p> <span class=\"tablenote\"><strong>Note:</strong> Except for schedules with a HALF-HOUR frequency, all schedules will ideally run at the start of each hour ('00' minutes). Actual start time may vary due to load and other factors.</span></p>",
         "operationId": "createSchedule",
         "parameters": [
@@ -1490,19 +1442,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -1522,9 +1468,7 @@
     },
     "/schedule/{schedule_id}": {
       "get": {
-        "tags": [
-          "schedule"
-        ],
+        "tags": ["schedule"],
         "description": "This method retrieves schedule details and status of the specified schedule. Specify the schedule to retrieve using the <strong>schedule_id</strong>. Use the <strong>getSchedules</strong> method to find a schedule if you do not know the <strong>schedule_id</strong>.",
         "operationId": "getSchedule",
         "parameters": [
@@ -1640,19 +1584,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -1670,9 +1608,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "schedule"
-        ],
+        "tags": ["schedule"],
         "description": "This method updates an existing schedule. Specify the schedule to update using the <strong>schedule_id</strong> path parameter. If the schedule template has changed after the schedule was created or updated, the input will be validated using the changed template.<p> <span class=\"tablenote\"><strong>Note:</strong> Make sure to include all fields required by the schedule template (<strong>scheduleTemplateId</strong>). Call the <strong>getScheduleTemplate</strong> method (or the <strong>getScheduleTemplates</strong> method), to find out which fields are required or optional. If you do not know the <strong>scheduleTemplateId</strong>, call the <strong>getSchedule</strong> method to find out.</span></p>",
         "operationId": "updateSchedule",
         "parameters": [
@@ -1847,19 +1783,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -1877,9 +1807,7 @@
         ]
       },
       "delete": {
-        "tags": [
-          "schedule"
-        ],
+        "tags": ["schedule"],
         "description": "This method deletes an existing schedule. Specify the schedule to delete using the <strong>schedule_id</strong> path parameter.",
         "operationId": "deleteSchedule",
         "parameters": [
@@ -1988,19 +1916,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -2020,9 +1942,7 @@
     },
     "/schedule/{schedule_id}/download_result_file": {
       "get": {
-        "tags": [
-          "schedule"
-        ],
+        "tags": ["schedule"],
         "description": "This method downloads the latest Order Report generated by the schedule. The response of this call is a compressed or uncompressed CSV, XML, or JSON file, with the applicable file extension (for example: csv.gz). Specify the <strong>schedule_id</strong> path parameter to download its last generated file.",
         "operationId": "getLatestResultFile",
         "parameters": [
@@ -2156,19 +2076,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -2188,9 +2102,7 @@
     },
     "/schedule_template/{schedule_template_id}": {
       "get": {
-        "tags": [
-          "schedule_template"
-        ],
+        "tags": ["schedule_template"],
         "description": "This method retrieves the details of the specified template. Specify the template to retrieve using the <strong>schedule_template_id</strong> path parameter. Use the <strong>getScheduleTemplates</strong> method to find a schedule template if you do not know the <strong>schedule_template_id</strong>.",
         "operationId": "getScheduleTemplate",
         "parameters": [
@@ -2306,19 +2218,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -2338,9 +2244,7 @@
     },
     "/schedule_template": {
       "get": {
-        "tags": [
-          "schedule_template"
-        ],
+        "tags": ["schedule_template"],
         "description": "This method retrieves an array containing the details and status of all schedule templates based on the specified <strong>feed_type</strong>. Use this method to find a schedule template if you do not know the <strong>schedule_template_id</strong>.",
         "operationId": "getScheduleTemplates",
         "parameters": [
@@ -2492,19 +2396,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -2524,9 +2422,7 @@
     },
     "/task": {
       "get": {
-        "tags": [
-          "task"
-        ],
+        "tags": ["task"],
         "description": "This method returns the details and status for an array of tasks based on a specified <strong>feed_type</strong> or <strong>schedule_id</strong>. Specifying both <strong>feed_type</strong> and <strong>schedule_id</strong> results in an error. Since schedules are based on feed types, you can specify a schedule (<strong>schedule_id</strong>) that returns the needed <strong>feed_type</strong>.<br /><br />If specifying the <strong>feed_type</strong>, limit which tasks are returned by specifying filters, such as the creation date range or period of time using <strong>look_back_days</strong>. Also, by specifying the <strong>feed_type</strong>, both on-demand and scheduled reports are returned.<br /><br />If specifying a <strong>schedule_id</strong>, the schedule template (that the schedule ID is based on) determines which tasks are returned (see <strong>schedule_id</strong> for additional information). Each <strong>scheduledId</strong> applies to one <strong>feed_type</strong>.",
         "operationId": "getTasks",
         "parameters": [
@@ -2751,19 +2647,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -2784,9 +2674,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "task"
-        ],
+        "tags": ["task"],
         "description": "This method creates an upload task or a download task without filter criteria. When using this method, specify the <strong>feedType</strong> and the feed file <strong> schemaVersion</strong>. The feed type specified sets the task as a download or an upload task.  <p>For details about the upload and download flows, see <a href=\"/api-docs/sell/static/orders/generating-and-retrieving-order-reports.html\">Working with Order Feeds</a> in the Selling Integration Guide.</p><p> <span class=\"tablenote\"><strong>Note:</strong> The scope depends on the feed type. An error message results when an unsupported scope or feed type is specified.</span></p><p>The following list contains this method's authorization scopes and their corresponding feed types:</p><ul><li>https://api.ebay.com/oauth/api_scope/sell.inventory: See <a href=\"/api-docs/sell/static/feed/lms-feeds-quick-reference.html#Available\" target=\"_blank\">LMS FeedTypes</a></li><li>https://api.ebay.com/oauth/api_scope/sell.fulfillment: LMS_ORDER_ACK (specify for upload tasks). Also see <a href=\"/api-docs/sell/static/feed/lms-feeds-quick-reference.html#Available\" target=\"_blank\">LMS FeedTypes</a></li><li>https://api.ebay.com/oauth/api_scope/sell.marketing: None*</li><li>https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly: None*</li></ul><p>* Reserved for future release</p>",
         "operationId": "createTask",
         "parameters": [
@@ -2983,19 +2871,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -3018,9 +2900,7 @@
     },
     "/task/{task_id}/download_input_file": {
       "get": {
-        "tags": [
-          "task"
-        ],
+        "tags": ["task"],
         "description": "This method downloads a file previously uploaded using <strong>uploadFile</strong>. Specify the <strong>task_id</strong> from the <strong>uploadFile</strong> call. <p><span class=\"tablenote\"><strong>Note:</strong> With respect to LMS, this method applies to all feed types except <code>LMS_ORDER_REPORT</code> and <code>LMS_ACTIVE_INVENTORY_REPORT</code>. See <a href=\"/api-docs/sell/static/feed/lms-feeds.html\">LMS API Feeds</a> in the Selling Integration Guide.</span></p>",
         "operationId": "getInputFile",
         "parameters": [
@@ -3159,19 +3039,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -3194,9 +3068,7 @@
     },
     "/task/{task_id}/download_result_file": {
       "get": {
-        "tags": [
-          "task"
-        ],
+        "tags": ["task"],
         "description": "This method retrieves the generated file that is associated with the specified task ID. The response of this call is a compressed or uncompressed CSV, XML, or JSON file, with the applicable file extension (for example: csv.gz). <p>For details about how this method is used, see <a href=\"/api-docs/sell/static/orders/generating-and-retrieving-order-reports.html\">Working with Order Feeds</a> in the Selling Integration Guide. </p><p><span class=\"tablenote\"><strong>Note:</strong> The status of the task to retrieve must be in the <code>COMPLETED</code> or <code>COMPLETED_WITH_ERROR</code> state before this method can retrieve the file. You can use the <strong>getTask</strong> or <strong>getTasks</strong> method to retrieve the status of the task.</span></p>",
         "operationId": "getResultFile",
         "parameters": [
@@ -3330,19 +3202,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -3365,9 +3231,7 @@
     },
     "/task/{task_id}": {
       "get": {
-        "tags": [
-          "task"
-        ],
+        "tags": ["task"],
         "description": "This method retrieves the details and status of the specified task. The input is <strong>task_id</strong>. <br /><br />For details of how this method is used, see <a href=\"/api-docs/sell/static/orders/generating-and-retrieving-order-reports.html\">Working with Order Feeds</a> in the Selling Integration Guide.",
         "operationId": "getTask",
         "parameters": [
@@ -3483,19 +3347,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -3518,9 +3376,7 @@
     },
     "/task/{task_id}/upload_file": {
       "post": {
-        "tags": [
-          "task"
-        ],
+        "tags": ["task"],
         "description": "This method associates the specified file with the specified task ID and uploads the input file. After the file has been uploaded, the processing of the file begins. <br><br>Reports often take time to generate and it's common for this method to return an HTTP status of 202, which indicates the report is being generated. Use the <strong>getTask</strong> with the task ID or <strong>getTasks</strong> to determine the status of a report. <br><br>The status flow is <code>QUEUED</code> &gt; <code>IN_PROCESS</code> &gt; <code>COMPLETED</code> or <code>COMPLETED_WITH_ERROR</code>. When the status is <code>COMPLETED</code> or <code>COMPLETED_WITH_ERROR</code>, this indicates the file has been processed and the order report can be downloaded. If there are errors, they will be indicated in the report file. <br /><br />For details of how this method is used in the upload flow, see <a href=\"/api-docs/sell/static/orders/generating-and-retrieving-order-reports.html\">Working with Order Feeds</a> in the Selling Integration Guide. <br><br>This call does not have a JSON Request payload but uploads the file as form-data. For example:<br /> <pre> fileName: &quot;AddFixedPriceItem_Macbook.xml&quot; <br /> name: &quot;file&quot; <br /> type: &quot;form-data&quot; <br /> file: @&quot;/C:/Users/.../AddFixedPriceItem_Macbook.7z&quot;</pre>See <strong>Samples</strong> for information.<p><span class=\"tablenote\"><strong>Note:</strong> This method applies to all <a href=\"/api-docs/sell/static/feed/fx-feeds-quick-reference.html#availabl\" target=\"_blank\">Seller Hub feed types</a>, and to all <a href=\"/api-docs/sell/static/feed/lms-feeds-quick-reference.html#Availabl\" target=\"_blank\">LMS feed types</a> except <code>LMS_ORDER_REPORT</code> and <code>LMS_ACTIVE_INVENTORY_REPORT</code>.</span></p><p> <span class=\"tablenote\"><strong>Note:</strong> You must use a <strong>Content-Type</strong> header with its value set to \"<strong>multipart/form-data</strong>\". See <strong>Samples</strong> for information.</span></p><p><span class=\"tablenote\"><strong>Note:</strong> For LMS feed types, upload a regular XML file or an XML file in zipped format (both formats are allowed).</span></p>",
         "operationId": "uploadFile",
         "parameters": [
@@ -3681,19 +3537,13 @@
               "https://api.ebay.com/oauth/api_scope/commerce.catalog.readonly",
               "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
             ],
-            "sell_inventory_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.inventory"
-            ]
+            "sell_inventory_scope": ["https://api.ebay.com/oauth/api_scope/sell.inventory"]
           },
           {
-            "sell_fulfillment_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "sell_fulfillment_scope": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           },
           {
-            "sell_marketing_scope": [
-              "https://api.ebay.com/oauth/api_scope/sell.marketing"
-            ]
+            "sell_marketing_scope": ["https://api.ebay.com/oauth/api_scope/sell.marketing"]
           },
           {
             "commerce_catalog_readonly_scope": [
@@ -3732,9 +3582,7 @@
     },
     "/customer_service_metric_task": {
       "get": {
-        "tags": [
-          "customer_service_metric_task"
-        ],
+        "tags": ["customer_service_metric_task"],
         "description": "Use this method to return an array of customer service metric tasks. You can limit the tasks returned by specifying a date range. </p> <p> <span class=\"tablenote\"><strong>Note:</strong> You can pass in either the <code>look_back_days</code> or <code>date_range</code>, but not both.</span></p>",
         "operationId": "getCustomerServiceMetricTasks",
         "parameters": [
@@ -3932,16 +3780,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ]
       },
       "post": {
-        "tags": [
-          "customer_service_metric_task"
-        ],
+        "tags": ["customer_service_metric_task"],
         "description": "<p>Use this method to create a customer service metrics download task with filter criteria for the customer service metrics report. When using this method, specify the <strong>feedType</strong> and <strong>filterCriteria</strong> including both <strong>evaluationMarketplaceId</strong> and <strong>customerServiceMetricType</strong> for the report. The method returns the location response header containing the call URI to use with <strong>getCustomerServiceMetricTask</strong> to retrieve status and details on the task.</p><p>Only CURRENT Customer Service Metrics reports can be generated with the Sell Feed API. PROJECTED reports are not supported at this time. See the <a href=\"/api-docs/sell/analytics/resources/customer_service_metric/methods/getCustomerServiceMetric\">getCustomerServiceMetric</a> method document in the Analytics API for more information about these two types of reports.</p><p><span class=\"tablenote\"><strong>Note:</strong> Before calling this API, retrieve the summary of the seller's performance and rating for the customer service metric by calling <strong>getCustomerServiceMetric</strong> (part of the <a href=\"/develop/api/sell/analytics_api\">Analytics API</a>). You can then populate the create task request fields with the values from the response. This technique eliminates failed tasks that request a report for a <strong>customerServiceMetricType</strong> and <strong>evaluationMarketplaceId</strong> that are without evaluation.</span></p>",
         "operationId": "createCustomerServiceMetricTask",
         "parameters": [
@@ -4152,18 +3996,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ]
       }
     },
     "/customer_service_metric_task/{task_id}": {
       "get": {
-        "tags": [
-          "customer_service_metric_task"
-        ],
+        "tags": ["customer_service_metric_task"],
         "description": "<p>Use this method to retrieve customer service metric task details for the specified task. The input is <strong>task_id</strong>.</p>",
         "operationId": "getCustomerServiceMetricTask",
         "parameters": [
@@ -4286,9 +4126,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ]
       }
@@ -4299,17 +4137,11 @@
       "ConfigurationsUsageEnum": {
         "type": "string",
         "description": "An enumerated type for the values that represent whether the configuration parameter specified is required. | - **OPTIONAL**: This value represents that the associated configuration parameter does not need to be specified. If a default value is provided, that value will be used unless overwritten. - **REQUIRED**: This value represents that the associated configuration parameter needs to be specified.",
-        "enum": [
-          "OPTIONAL",
-          "REQUIRED"
-        ]
+        "enum": ["OPTIONAL", "REQUIRED"]
       },
       "CreateInventoryTaskRequest": {
         "type": "object",
-        "required": [
-          "feedType",
-          "schemaVersion"
-        ],
+        "required": ["feedType", "schemaVersion"],
         "properties": {
           "feedType": {
             "type": "string",
@@ -4328,10 +4160,7 @@
       },
       "CreateOrderTaskRequest": {
         "type": "object",
-        "required": [
-          "feedType",
-          "schemaVersion"
-        ],
+        "required": ["feedType", "schemaVersion"],
         "properties": {
           "feedType": {
             "type": "string",
@@ -4350,11 +4179,7 @@
       },
       "CreateServiceMetricsTaskRequest": {
         "type": "object",
-        "required": [
-          "feedType",
-          "filterCriteria",
-          "schemaVersion"
-        ],
+        "required": ["feedType", "filterCriteria", "schemaVersion"],
         "properties": {
           "feedType": {
             "type": "string",
@@ -4373,10 +4198,7 @@
       },
       "CreateTaskRequest": {
         "type": "object",
-        "required": [
-          "feedType",
-          "schemaVersion"
-        ],
+        "required": ["feedType", "schemaVersion"],
         "properties": {
           "feedType": {
             "type": "string",
@@ -4391,10 +4213,7 @@
       },
       "CreateUserScheduleRequest": {
         "type": "object",
-        "required": [
-          "feedType",
-          "schemaVersion"
-        ],
+        "required": ["feedType", "schemaVersion"],
         "properties": {
           "feedType": {
             "type": "string",
@@ -4456,13 +4275,7 @@
       },
       "CustomerServiceMetricTaskCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "tasks",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "tasks", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -4507,17 +4320,11 @@
       "CustomerServiceMetricTypeEnum": {
         "type": "string",
         "description": "This enumerated type lists the Customer Service Metric types that are available for Customer Service Metric reports generated with the Feed API. | - **ITEM_NOT_AS_DESCRIBED**: The metric rating is based on Item not as described (SNAD) transactions. - **ITEM_NOT_RECEIVED**: The metric rating is based on Item not received (INR) transactions.",
-        "enum": [
-          "ITEM_NOT_AS_DESCRIBED",
-          "ITEM_NOT_RECEIVED"
-        ]
+        "enum": ["ITEM_NOT_AS_DESCRIBED", "ITEM_NOT_RECEIVED"]
       },
       "CustomerServiceMetricsFilterCriteria": {
         "type": "object",
-        "required": [
-          "customerServiceMetricType",
-          "evaluationMarketplaceId"
-        ],
+        "required": ["customerServiceMetricType", "evaluationMarketplaceId"],
         "properties": {
           "customerServiceMetricType": {
             "description": "An enumeration value that specifies the customer service metric that eBay tracks to measure seller performance.",
@@ -4561,15 +4368,7 @@
       "DayOfWeekEnum": {
         "type": "string",
         "description": "An enumerated type defining the days of the week. | - **SUN**: Indicates Sunday - **MON**: Indicates Monday - **TUE**: Indicates Tuesday - **WED**: Indicates Wednesday - **THU**: Indicates Thursday - **FRI**: Indicates Friday - **SAT**: Indicates Saturday",
-        "enum": [
-          "SUN",
-          "MON",
-          "TUE",
-          "WED",
-          "THU",
-          "FRI",
-          "SAT"
-        ]
+        "enum": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
       },
       "Error": {
         "type": "object",
@@ -4577,11 +4376,7 @@
           "category": {
             "type": "string",
             "description": "Identifies the type of error.",
-            "enum": [
-              "APPLICATION",
-              "BUSINESS",
-              "REQUEST"
-            ]
+            "enum": ["APPLICATION", "BUSINESS", "REQUEST"]
           },
           "domain": {
             "type": "string",
@@ -4627,12 +4422,7 @@
           }
         },
         "description": "This type defines the fields that can be returned in an error.",
-        "required": [
-          "category",
-          "domain",
-          "errorId",
-          "message"
-        ]
+        "required": ["category", "domain", "errorId", "message"]
       },
       "ErrorParameter": {
         "type": "object",
@@ -4640,16 +4430,12 @@
           "name": {
             "type": "string",
             "description": "The object of the error.",
-            "examples": [
-              "categoryId"
-            ]
+            "examples": ["categoryId"]
           },
           "value": {
             "type": "string",
             "description": "The value of the object.",
-            "examples": [
-              "1234"
-            ]
+            "examples": ["1234"]
           }
         },
         "description": "A complex type that contains context-specific error parameter information."
@@ -4697,14 +4483,7 @@
       },
       "InventoryTask": {
         "type": "object",
-        "required": [
-          "taskId",
-          "status",
-          "feedType",
-          "creationDate",
-          "schemaVersion",
-          "detailHref"
-        ],
+        "required": ["taskId", "status", "feedType", "creationDate", "schemaVersion", "detailHref"],
         "description": "This container is used to return information about a specific inventory task.",
         "properties": {
           "taskId": {
@@ -4747,13 +4526,7 @@
       },
       "InventoryTaskCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "tasks",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "tasks", "total"],
         "description": "This container is used to hold the inventory tasks returned by the method.",
         "properties": {
           "href": {
@@ -4795,10 +4568,7 @@
       "ListingFormatEnum": {
         "type": "string",
         "description": "An enumerated type that represents the listing format of an inventory item. | - **AUCTION**: This enumeration value indicates an AUCTION listing format. - **FIXED_PRICE**: This enumeration value indicates a FIXED_PRICE listing format.",
-        "enum": [
-          "AUCTION",
-          "FIXED_PRICE"
-        ]
+        "enum": ["AUCTION", "FIXED_PRICE"]
       },
       "MarketplaceIdEnum": {
         "type": "string",
@@ -4868,21 +4638,11 @@
       "OrderStatusEnum": {
         "type": "string",
         "description": "An enumerated type for the values that represent the state of the order. This is used by Large Merchant Services (LMS) sellers only. | - **ACTIVE**: Indicates the buyer has not paid for the order. - **COMPLETED**: Indicates the buyer has paid for the order and checkout is complete.",
-        "enum": [
-          "ACTIVE",
-          "COMPLETED"
-        ]
+        "enum": ["ACTIVE", "COMPLETED"]
       },
       "OrderTask": {
         "type": "object",
-        "required": [
-          "creationDate",
-          "detailHref",
-          "feedType",
-          "schemaVersion",
-          "status",
-          "taskId"
-        ],
+        "required": ["creationDate", "detailHref", "feedType", "schemaVersion", "status", "taskId"],
         "properties": {
           "completionDate": {
             "type": "string",
@@ -4925,12 +4685,7 @@
       },
       "OrderTaskCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -4971,13 +4726,7 @@
       },
       "ScheduleTemplateCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "scheduleTemplates",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "scheduleTemplates", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -5106,27 +4855,17 @@
       "ShippingRegionTypeEnum": {
         "type": "string",
         "description": "This enumerated type lists the types that are available for Shipping Regions. | - **DOMESTIC**: Listing and Item Shipped market places are the same. - **INTERNATIONAL_MATURED_REGION**: Items are shipped outside of the listing marketplace and shipped to one of the countries described in the policy page. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4 - **INTERNATIONAL_EMERGING_REGION**: Items are shipped outside of the listing marketplace and shipped to countries which are not part of the International Mature region. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4",
-        "enum": [
-          "DOMESTIC",
-          "INTERNATIONAL_MATURED_REGION",
-          "INTERNATIONAL_EMERGING_REGION"
-        ]
+        "enum": ["DOMESTIC", "INTERNATIONAL_MATURED_REGION", "INTERNATIONAL_EMERGING_REGION"]
       },
       "StatusEnum": {
         "type": "string",
         "description": "This enumeration value indicates the state of the schedule template. | - **ACTIVE**: Indicates the buyer has not paid for the order. - **INACTIVE**: Indicates the buyer has paid for the order and checkout is complete.",
-        "enum": [
-          "ACTIVE",
-          "INACTIVE"
-        ]
+        "enum": ["ACTIVE", "INACTIVE"]
       },
       "StatusReasonEnum": {
         "type": "string",
         "description": "The enumeration value that indicates the reason the schedule template is <code>INACTIVE</code>. | - **SCHEDULE_END_DATE_REACHED**: The active period for the schedule template has expired. Use the getScheduleTemplates method to find available active templates. - **DISABLED_TEMPLATE**: The template was disabled. Use the getScheduleTemplates method to find available active templates.",
-        "enum": [
-          "SCHEDULE_END_DATE_REACHED",
-          "DISABLED_TEMPLATE"
-        ]
+        "enum": ["SCHEDULE_END_DATE_REACHED", "DISABLED_TEMPLATE"]
       },
       "StreamingOutput": {
         "type": "object",
@@ -5152,12 +4891,7 @@
       },
       "Task": {
         "type": "object",
-        "required": [
-          "feedType",
-          "schemaVersion",
-          "status",
-          "taskId"
-        ],
+        "required": ["feedType", "schemaVersion", "status", "taskId"],
         "properties": {
           "completionDate": {
             "type": "string",
@@ -5196,13 +4930,7 @@
       },
       "TaskCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "tasks",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "tasks", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -5243,9 +4971,7 @@
       },
       "UpdateUserScheduleRequest": {
         "type": "object",
-        "required": [
-          "schemaVersion"
-        ],
+        "required": ["schemaVersion"],
         "properties": {
           "preferredTriggerDayOfMonth": {
             "type": "integer",
@@ -5297,12 +5023,7 @@
       },
       "UserScheduleCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "schedules"
-        ],
+        "required": ["href", "limit", "offset", "schedules"],
         "properties": {
           "href": {
             "type": "string",
@@ -5434,44 +5155,32 @@
             "type": "integer",
             "format": "int64",
             "description": "uniquely identifying the error within its Domain.",
-            "examples": [
-              10001
-            ]
+            "examples": [10001]
           },
           "domain": {
             "type": "string",
             "description": "The domain your service/application is in",
-            "examples": [
-              "Selling"
-            ]
+            "examples": ["Selling"]
           },
           "subdomain": {
             "type": "string",
             "description": "Name of the subsystem or subdivision of the domain",
-            "examples": [
-              "Seller Marketing"
-            ]
+            "examples": ["Seller Marketing"]
           },
           "category": {
             "type": "string",
             "description": "The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST",
-            "examples": [
-              "REQUEST"
-            ]
+            "examples": ["REQUEST"]
           },
           "message": {
             "type": "string",
             "description": "A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.",
-            "examples": [
-              "Bad Request"
-            ]
+            "examples": ["Bad Request"]
           },
           "longMessage": {
             "type": "string",
             "description": "An expanded version of message that SHOULD be limited to about 100-200 characters.",
-            "examples": [
-              "Bad Request. Invalid Sale Format"
-            ]
+            "examples": ["Bad Request. Invalid Sale Format"]
           },
           "inputRefIds": {
             "type": "array",
