@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : 
+ * The enumeration value here indicates the processing status of the task. See the &lt;b&gt;StoreTaskStatusEnum&lt;/b&gt; type for more information on applicable status values.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum StoreTaskStatusEnum implements ValuedEnum {

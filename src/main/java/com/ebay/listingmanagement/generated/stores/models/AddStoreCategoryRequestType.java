@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This call allows you to add the category of an eBay Store.Sellers must have an eBay Store subscription in order to use this call.
+ * The base request type of the &lt;b&gt;addStoreCategory&lt;/b&gt; method.  It is used to provide the name and location for the new category.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AddStoreCategoryRequestType implements AdditionalDataHolder, Parsable {
@@ -39,7 +39,7 @@ public class AddStoreCategoryRequestType implements AdditionalDataHolder, Parsab
      */
     private String destinationParentCategoryId;
     /**
-     * When adding store category, if the destination category destinationParentCategoryId is a leaf category and it has active items, you must specify listingDestinationCategoryId. The system will move the items from destinationParentCategoryId to listingDestinationCategoryId. The listingDestinationCategoryId should be a leaf category which has no child categories. Default value: Newly added category ID if it&apos;s null.
+     * If the store category specified as the &lt;b&gt;destinationParentCategoryId&lt;/b&gt; is a leaf category with active listings, those listings are moved to the store category identified through this &lt;b&gt;listingDestinationCategoryId&lt;/b&gt; value. If this field is omitted, the new store category being added under the parent category inherits those listings.&lt;br&gt;The &lt;a href=&quot;/develop/api/sell/stores_api#sell-stores_api-store-getstorecategories&quot;&gt;getStoreCategories&lt;/a&gt; method can be used to retrieve store category IDs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Default:&lt;/b&gt; Newly added category ID if it&apos;s null.
      */
     private String listingDestinationCategoryId;
     /**
@@ -95,7 +95,7 @@ public class AddStoreCategoryRequestType implements AdditionalDataHolder, Parsab
         return deserializerMap;
     }
     /**
-     * Gets the listingDestinationCategoryId property value. When adding store category, if the destination category destinationParentCategoryId is a leaf category and it has active items, you must specify listingDestinationCategoryId. The system will move the items from destinationParentCategoryId to listingDestinationCategoryId. The listingDestinationCategoryId should be a leaf category which has no child categories. Default value: Newly added category ID if it&apos;s null.
+     * Gets the listingDestinationCategoryId property value. If the store category specified as the &lt;b&gt;destinationParentCategoryId&lt;/b&gt; is a leaf category with active listings, those listings are moved to the store category identified through this &lt;b&gt;listingDestinationCategoryId&lt;/b&gt; value. If this field is omitted, the new store category being added under the parent category inherits those listings.&lt;br&gt;The &lt;a href=&quot;/develop/api/sell/stores_api#sell-stores_api-store-getstorecategories&quot;&gt;getStoreCategories&lt;/a&gt; method can be used to retrieve store category IDs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Default:&lt;/b&gt; Newly added category ID if it&apos;s null.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -135,7 +135,7 @@ public class AddStoreCategoryRequestType implements AdditionalDataHolder, Parsab
         this.destinationParentCategoryId = value;
     }
     /**
-     * Sets the listingDestinationCategoryId property value. When adding store category, if the destination category destinationParentCategoryId is a leaf category and it has active items, you must specify listingDestinationCategoryId. The system will move the items from destinationParentCategoryId to listingDestinationCategoryId. The listingDestinationCategoryId should be a leaf category which has no child categories. Default value: Newly added category ID if it&apos;s null.
+     * Sets the listingDestinationCategoryId property value. If the store category specified as the &lt;b&gt;destinationParentCategoryId&lt;/b&gt; is a leaf category with active listings, those listings are moved to the store category identified through this &lt;b&gt;listingDestinationCategoryId&lt;/b&gt; value. If this field is omitted, the new store category being added under the parent category inherits those listings.&lt;br&gt;The &lt;a href=&quot;/develop/api/sell/stores_api#sell-stores_api-store-getstorecategories&quot;&gt;getStoreCategories&lt;/a&gt; method can be used to retrieve store category IDs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Default:&lt;/b&gt; Newly added category ID if it&apos;s null.
      * @param value Value to set for the listingDestinationCategoryId property.
      */
     public void setListingDestinationCategoryId(@jakarta.annotation.Nullable final String value) {

@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used to provide details about the status of the Store Task.
+ * This type is used to provide details about the status of the store Task.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class StoreTaskType implements AdditionalDataHolder, Parsable {
@@ -31,15 +31,15 @@ public class StoreTaskType implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The unique identifier of an eBay Store async task.
+     * The unique identifier of an eBay store task.
      */
     private String id;
     /**
-     * The value indicates the status description of the async task, especially in case of failures (reason of failure).It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : https://pages.github.corp.ebay.com/vat/ebay-rest-standards/docs/UniformInterface/ResourceManipulation/AsyncRequestPattern
+     * This field provides a textual description on the status of the store task, and could help the user troubleshoot any issue that may have occurred when eBay was processing the store task.
      */
     private String message;
     /**
-     * The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : 
+     * The enumeration value here indicates the processing status of the task. See the &lt;b&gt;StoreTaskStatusEnum&lt;/b&gt; type for more information on applicable status values.
      */
     private StoreTaskStatusEnum status;
     /**
@@ -84,7 +84,7 @@ public class StoreTaskType implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the id property value. The unique identifier of an eBay Store async task.
+     * Gets the id property value. The unique identifier of an eBay store task.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -92,7 +92,7 @@ public class StoreTaskType implements AdditionalDataHolder, Parsable {
         return this.id;
     }
     /**
-     * Gets the message property value. The value indicates the status description of the async task, especially in case of failures (reason of failure).It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : https://pages.github.corp.ebay.com/vat/ebay-rest-standards/docs/UniformInterface/ResourceManipulation/AsyncRequestPattern
+     * Gets the message property value. This field provides a textual description on the status of the store task, and could help the user troubleshoot any issue that may have occurred when eBay was processing the store task.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class StoreTaskType implements AdditionalDataHolder, Parsable {
         return this.message;
     }
     /**
-     * Gets the status property value. The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : 
+     * Gets the status property value. The enumeration value here indicates the processing status of the task. See the &lt;b&gt;StoreTaskStatusEnum&lt;/b&gt; type for more information on applicable status values.
      * @return a {@link StoreTaskStatusEnum}
      */
     @jakarta.annotation.Nullable
@@ -135,21 +135,21 @@ public class StoreTaskType implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the id property value. The unique identifier of an eBay Store async task.
+     * Sets the id property value. The unique identifier of an eBay store task.
      * @param value Value to set for the id property.
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
     }
     /**
-     * Sets the message property value. The value indicates the status description of the async task, especially in case of failures (reason of failure).It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : https://pages.github.corp.ebay.com/vat/ebay-rest-standards/docs/UniformInterface/ResourceManipulation/AsyncRequestPattern
+     * Sets the message property value. This field provides a textual description on the status of the store task, and could help the user troubleshoot any issue that may have occurred when eBay was processing the store task.
      * @param value Value to set for the message property.
      */
     public void setMessage(@jakarta.annotation.Nullable final String value) {
         this.message = value;
     }
     /**
-     * Sets the status property value. The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : 
+     * Sets the status property value. The enumeration value here indicates the processing status of the task. See the &lt;b&gt;StoreTaskStatusEnum&lt;/b&gt; type for more information on applicable status values.
      * @param value Value to set for the status property.
      */
     public void setStatus(@jakarta.annotation.Nullable final StoreTaskStatusEnum value) {

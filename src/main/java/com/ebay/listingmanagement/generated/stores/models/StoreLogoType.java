@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used to provide url of the seller&apos;s store logo.
+ * This type is used to provide the URL of the seller&apos;s eBay store logo.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class StoreLogoType implements AdditionalDataHolder, Parsable {
@@ -31,7 +31,7 @@ public class StoreLogoType implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The URL of the seller&apos;s store logo.
+     * The URL of the seller&apos;s eBay store logo.
      */
     private String url;
     /**
@@ -69,7 +69,7 @@ public class StoreLogoType implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the url property value. The URL of the seller&apos;s store logo.
+     * Gets the url property value. The URL of the seller&apos;s eBay store logo.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class StoreLogoType implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the url property value. The URL of the seller&apos;s store logo.
+     * Sets the url property value. The URL of the seller&apos;s eBay store logo.
      * @param value Value to set for the url property.
      */
     public void setUrl(@jakarta.annotation.Nullable final String value) {

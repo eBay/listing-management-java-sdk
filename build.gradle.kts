@@ -64,6 +64,7 @@ apollo {
         packageName.set("com.ebay.listingmanagement.generated.graphql")
         srcDir("src/main/graphql")
         // Apollo looks for schema.graphqls and *.graphql in srcDir
+        mapScalarToKotlinString("BigIntAsString")
         mapScalarToKotlinString("CountryCode")
         mapScalarToKotlinString("DateTime")
         mapScalarToKotlinString("Decimal")

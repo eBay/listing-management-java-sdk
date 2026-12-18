@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The base response type of the getStore call. This response consists of the data describinga seller&apos;s eBay store, and includes the eBay Store name, the description of the store, the URL to the eBay Store.
+ * The base response type of the &lt;b&gt;getStore&lt;/b&gt; method. It is used to describe a seller&apos;s eBay store, and includes the eBay Store name, the description of the store, and the URL to the eBay Store.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
@@ -35,7 +35,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
      */
     private String description;
     /**
-     * Indicates the time the store was last opened or reopened.
+     * This timestamp indicates the last time that the store was last opened or reopened.
      */
     private String lastOpenedTime;
     /**
@@ -47,11 +47,11 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
      */
     private String name;
     /**
-     * The complete URL of the user&apos;s Store. This field is only ever returned, and does not need to be explicitly set.
+     * The complete URL of the user&apos;s Store.
      */
     private String url;
     /**
-     * The URL path of the Store (58 characters maximum). Only if you are using Chinese characters in theName property do you need to use this field, such as if you are opening a Store on the Taiwan site.The reason for this is that the URL path is normally derived from the Store name, but it cannot be derivedfrom the name of the Store if it contains Chinese characters because URLs cannot contain Chinese characters.
+     * The relative URL path of the Store..
      */
     private String urlPath;
     /**
@@ -102,7 +102,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the lastOpenedTime property value. Indicates the time the store was last opened or reopened.
+     * Gets the lastOpenedTime property value. This timestamp indicates the last time that the store was last opened or reopened.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -126,7 +126,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         return this.name;
     }
     /**
-     * Gets the url property value. The complete URL of the user&apos;s Store. This field is only ever returned, and does not need to be explicitly set.
+     * Gets the url property value. The complete URL of the user&apos;s Store.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -134,7 +134,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         return this.url;
     }
     /**
-     * Gets the urlPath property value. The URL path of the Store (58 characters maximum). Only if you are using Chinese characters in theName property do you need to use this field, such as if you are opening a Store on the Taiwan site.The reason for this is that the URL path is normally derived from the Store name, but it cannot be derivedfrom the name of the Store if it contains Chinese characters because URLs cannot contain Chinese characters.
+     * Gets the urlPath property value. The relative URL path of the Store..
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -170,7 +170,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         this.description = value;
     }
     /**
-     * Sets the lastOpenedTime property value. Indicates the time the store was last opened or reopened.
+     * Sets the lastOpenedTime property value. This timestamp indicates the last time that the store was last opened or reopened.
      * @param value Value to set for the lastOpenedTime property.
      */
     public void setLastOpenedTime(@jakarta.annotation.Nullable final String value) {
@@ -191,14 +191,14 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         this.name = value;
     }
     /**
-     * Sets the url property value. The complete URL of the user&apos;s Store. This field is only ever returned, and does not need to be explicitly set.
+     * Sets the url property value. The complete URL of the user&apos;s Store.
      * @param value Value to set for the url property.
      */
     public void setUrl(@jakarta.annotation.Nullable final String value) {
         this.url = value;
     }
     /**
-     * Sets the urlPath property value. The URL path of the Store (58 characters maximum). Only if you are using Chinese characters in theName property do you need to use this field, such as if you are opening a Store on the Taiwan site.The reason for this is that the URL path is normally derived from the Store name, but it cannot be derivedfrom the name of the Store if it contains Chinese characters because URLs cannot contain Chinese characters.
+     * Sets the urlPath property value. The relative URL path of the Store..
      * @param value Value to set for the urlPath property.
      */
     public void setUrlPath(@jakarta.annotation.Nullable final String value) {
