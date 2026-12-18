@@ -36,7 +36,7 @@ import java.util.Objects;
 public class TasksRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the com.ebay.listingmanagement.generated.stores.store.tasks.item collection
-     * @param task_id The unique identifier of an eBay Store async task. A taskId value is returned in the response of a successful other calls. (e.g.addStoreCategory, moveStoreCategory, deleteStoreCategory).
+     * @param task_id The unique identifier of an eBay Store async task. A &lt;b&gt;taskId&lt;/b&gt; value is returned in the response of a successful asynch request such as &lt;b&gt;addStoreCategory&lt;/b&gt;, &lt;b&gt;moveStoreCategory&lt;/b&gt;, or &lt;b&gt;deleteStoreCategory&lt;/b&gt;.
      * @return a {@link WithTaskItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
@@ -63,7 +63,7 @@ public class TasksRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/store/tasks", rawUrl);
     }
     /**
-     * This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it&apos;s execution time reaches 24 hours.
+     * This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the &lt;code&gt;FAILED&lt;/code&gt; or &lt;code&gt;COMPLETED&lt;/code&gt; state within 24 hours after the task is submitted.
      * @return a {@link GetStoreTasksResponseType}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
@@ -73,7 +73,7 @@ public class TasksRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it&apos;s execution time reaches 24 hours.
+     * This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the &lt;code&gt;FAILED&lt;/code&gt; or &lt;code&gt;COMPLETED&lt;/code&gt; state within 24 hours after the task is submitted.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link GetStoreTasksResponseType}
      * @throws Error When receiving a 400 status code
@@ -88,7 +88,7 @@ public class TasksRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, GetStoreTasksResponseType::createFromDiscriminatorValue);
     }
     /**
-     * This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it&apos;s execution time reaches 24 hours.
+     * This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the &lt;code&gt;FAILED&lt;/code&gt; or &lt;code&gt;COMPLETED&lt;/code&gt; state within 24 hours after the task is submitted.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -96,7 +96,7 @@ public class TasksRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it&apos;s execution time reaches 24 hours.
+     * This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the &lt;code&gt;FAILED&lt;/code&gt; or &lt;code&gt;COMPLETED&lt;/code&gt; state within 24 hours after the task is submitted.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

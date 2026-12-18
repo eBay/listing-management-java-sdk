@@ -51,8 +51,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/store/categories/{category_id}", rawUrl);
     }
     /**
-     * This method is used to delete one custom category of a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the Location response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
-     * @param body This call is used to delete one category of a user&apos;s eBay store.
+     * This method is used to delete one custom category on a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the &lt;b&gt;Location&lt;/b&gt; response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
+     * @param body This method is used to delete one category on a user&apos;s eBay store.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
      */
@@ -60,8 +60,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         delete(body, null);
     }
     /**
-     * This method is used to delete one custom category of a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the Location response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
-     * @param body This call is used to delete one category of a user&apos;s eBay store.
+     * This method is used to delete one custom category on a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the &lt;b&gt;Location&lt;/b&gt; response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
+     * @param body This method is used to delete one category on a user&apos;s eBay store.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
@@ -75,8 +75,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * This method is used to rename the single category of a user&apos;s eBay store through a synchronous request.
-     * @param body This call is used to rename the single category of a user&apos;s eBay store.
+     * This method is used to rename a single store category on a user&apos;s eBay Store through a synchronous request.
+     * @param body This method is used to rename a single store category on a user&apos;s eBay Store.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
      */
@@ -84,8 +84,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         put(body, null);
     }
     /**
-     * This method is used to rename the single category of a user&apos;s eBay store through a synchronous request.
-     * @param body This call is used to rename the single category of a user&apos;s eBay store.
+     * This method is used to rename a single store category on a user&apos;s eBay Store through a synchronous request.
+     * @param body This method is used to rename a single store category on a user&apos;s eBay Store.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
@@ -99,8 +99,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * This method is used to delete one custom category of a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the Location response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
-     * @param body This call is used to delete one category of a user&apos;s eBay store.
+     * This method is used to delete one custom category on a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the &lt;b&gt;Location&lt;/b&gt; response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
+     * @param body This method is used to delete one category on a user&apos;s eBay store.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -108,8 +108,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(body, null);
     }
     /**
-     * This method is used to delete one custom category of a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the Location response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
-     * @param body This call is used to delete one category of a user&apos;s eBay store.
+     * This method is used to delete one custom category on a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the &lt;b&gt;Location&lt;/b&gt; response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
+     * @param body This method is used to delete one category on a user&apos;s eBay store.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -123,8 +123,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * This method is used to rename the single category of a user&apos;s eBay store through a synchronous request.
-     * @param body This call is used to rename the single category of a user&apos;s eBay store.
+     * This method is used to rename a single store category on a user&apos;s eBay Store through a synchronous request.
+     * @param body This method is used to rename a single store category on a user&apos;s eBay Store.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -132,8 +132,8 @@ public class WithCategoryItemRequestBuilder extends BaseRequestBuilder {
         return toPutRequestInformation(body, null);
     }
     /**
-     * This method is used to rename the single category of a user&apos;s eBay store through a synchronous request.
-     * @param body This call is used to rename the single category of a user&apos;s eBay store.
+     * This method is used to rename a single store category on a user&apos;s eBay Store through a synchronous request.
+     * @param body This method is used to rename a single store category on a user&apos;s eBay Store.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

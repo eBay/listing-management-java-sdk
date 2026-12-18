@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The base request type of the &lt;b&gt;renameStoreCategory&lt;/b&gt; method. It is used to rename a customized eBay Store category.
+ * The base request type of the &lt;b&gt;renameStoreCategory&lt;/b&gt; method. It is used to rename a custom eBay Store category.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class RenameStoreCategoryRequestType implements AdditionalDataHolder, Parsable {
