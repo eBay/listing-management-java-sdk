@@ -31,7 +31,7 @@ public class RenameStoreCategoryRequestType implements AdditionalDataHolder, Par
      */
     private Map<String, Object> additionalData;
     /**
-     * The seller-specified name of the custom category. This is the new name of the category specified through path parameter.&lt;br&gt;&lt;br&gt; &lt;b&gt;Max Length: &lt;/b&gt;35
+     * The seller-specified name of the custom category. This is the new name of the category specified through the path parameter.&lt;br&gt;&lt;br&gt; &lt;b&gt;Max Length: &lt;/b&gt;35
      */
     private String categoryName;
     /**
@@ -59,7 +59,7 @@ public class RenameStoreCategoryRequestType implements AdditionalDataHolder, Par
         return this.additionalData;
     }
     /**
-     * Gets the categoryName property value. The seller-specified name of the custom category. This is the new name of the category specified through path parameter.&lt;br&gt;&lt;br&gt; &lt;b&gt;Max Length: &lt;/b&gt;35
+     * Gets the categoryName property value. The seller-specified name of the custom category. This is the new name of the category specified through the path parameter.&lt;br&gt;&lt;br&gt; &lt;b&gt;Max Length: &lt;/b&gt;35
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class RenameStoreCategoryRequestType implements AdditionalDataHolder, Par
         this.additionalData = value;
     }
     /**
-     * Sets the categoryName property value. The seller-specified name of the custom category. This is the new name of the category specified through path parameter.&lt;br&gt;&lt;br&gt; &lt;b&gt;Max Length: &lt;/b&gt;35
+     * Sets the categoryName property value. The seller-specified name of the custom category. This is the new name of the category specified through the path parameter.&lt;br&gt;&lt;br&gt; &lt;b&gt;Max Length: &lt;/b&gt;35
      * @param value Value to set for the categoryName property.
      */
     public void setCategoryName(@jakarta.annotation.Nullable final String value) {

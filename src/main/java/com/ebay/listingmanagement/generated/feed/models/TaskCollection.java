@@ -51,7 +51,7 @@ public class TaskCollection implements AdditionalDataHolder, Parsable {
      */
     private String prev;
     /**
-     * An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks. 
+     * An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks. 
      */
     private java.util.List<Task> tasks;
     /**
@@ -139,7 +139,7 @@ public class TaskCollection implements AdditionalDataHolder, Parsable {
         return this.prev;
     }
     /**
-     * Gets the tasks property value. An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks. 
+     * Gets the tasks property value. An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks. 
      * @return a {@link java.util.List<Task>}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class TaskCollection implements AdditionalDataHolder, Parsable {
         this.prev = value;
     }
     /**
-     * Sets the tasks property value. An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks. 
+     * Sets the tasks property value. An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks. 
      * @param value Value to set for the tasks property.
      */
     public void setTasks(@jakarta.annotation.Nullable final java.util.List<Task> value) {

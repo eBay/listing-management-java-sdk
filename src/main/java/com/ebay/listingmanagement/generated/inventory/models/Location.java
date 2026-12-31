@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A complex type that is used to provide the physical address of a location, and it geo-coordinates.
+ * A complex type that is used to provide the physical address of a location, and its geo-coordinates.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class Location implements AdditionalDataHolder, Parsable {

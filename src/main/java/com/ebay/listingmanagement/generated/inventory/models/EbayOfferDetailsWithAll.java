@@ -51,7 +51,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
      */
     private FormatTypeEnum format;
     /**
-     * This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.
+     * This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if the seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.
      */
     private Boolean hideBuyerDetails;
     /**
@@ -79,7 +79,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
      */
     private String listingStartDate;
     /**
-     * This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantity of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.
+     * This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantities of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.
      */
     private Integer lotSize;
     /**
@@ -99,7 +99,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
      */
     private PricingSummary pricingSummary;
     /**
-     * This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per seller. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceed the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;
+     * This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per buyer. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceeding the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;
      */
     private Integer quantityLimitPerBuyer;
     /**
@@ -224,7 +224,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
         return this.format;
     }
     /**
-     * Gets the hideBuyerDetails property value. This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.
+     * Gets the hideBuyerDetails property value. This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if the seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -280,7 +280,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
         return this.listingStartDate;
     }
     /**
-     * Gets the lotSize property value. This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantity of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.
+     * Gets the lotSize property value. This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantities of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -320,7 +320,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
         return this.pricingSummary;
     }
     /**
-     * Gets the quantityLimitPerBuyer property value. This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per seller. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceed the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;
+     * Gets the quantityLimitPerBuyer property value. This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per buyer. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceeding the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -450,7 +450,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
         this.format = value;
     }
     /**
-     * Sets the hideBuyerDetails property value. This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.
+     * Sets the hideBuyerDetails property value. This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if the seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.
      * @param value Value to set for the hideBuyerDetails property.
      */
     public void setHideBuyerDetails(@jakarta.annotation.Nullable final Boolean value) {
@@ -499,7 +499,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
         this.listingStartDate = value;
     }
     /**
-     * Sets the lotSize property value. This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantity of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.
+     * Sets the lotSize property value. This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantities of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.
      * @param value Value to set for the lotSize property.
      */
     public void setLotSize(@jakarta.annotation.Nullable final Integer value) {
@@ -534,7 +534,7 @@ public class EbayOfferDetailsWithAll implements AdditionalDataHolder, Parsable {
         this.pricingSummary = value;
     }
     /**
-     * Sets the quantityLimitPerBuyer property value. This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per seller. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceed the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;
+     * Sets the quantityLimitPerBuyer property value. This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per buyer. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceeding the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;
      * @param value Value to set for the quantityLimitPerBuyer property.
      */
     public void setQuantityLimitPerBuyer(@jakarta.annotation.Nullable final Integer value) {

@@ -51,7 +51,7 @@ public class ScheduleTemplateCollection implements AdditionalDataHolder, Parsabl
      */
     private String prev;
     /**
-     * An array of the schedule templates on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the schedule templates on this page. An empty array is returned if the filter criteria exclude all tasks.
      */
     private java.util.List<ScheduleTemplateResponse> scheduleTemplates;
     /**
@@ -139,7 +139,7 @@ public class ScheduleTemplateCollection implements AdditionalDataHolder, Parsabl
         return this.prev;
     }
     /**
-     * Gets the scheduleTemplates property value. An array of the schedule templates on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * Gets the scheduleTemplates property value. An array of the schedule templates on this page. An empty array is returned if the filter criteria exclude all tasks.
      * @return a {@link java.util.List<ScheduleTemplateResponse>}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class ScheduleTemplateCollection implements AdditionalDataHolder, Parsabl
         this.prev = value;
     }
     /**
-     * Sets the scheduleTemplates property value. An array of the schedule templates on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * Sets the scheduleTemplates property value. An array of the schedule templates on this page. An empty array is returned if the filter criteria exclude all tasks.
      * @param value Value to set for the scheduleTemplates property.
      */
     public void setScheduleTemplates(@jakarta.annotation.Nullable final java.util.List<ScheduleTemplateResponse> value) {

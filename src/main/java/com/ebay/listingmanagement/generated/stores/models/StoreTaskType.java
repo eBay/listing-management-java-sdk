@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used to provide details about the status of the store Task.
+ * This type is used to provide details about the status of the store task.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class StoreTaskType implements AdditionalDataHolder, Parsable {

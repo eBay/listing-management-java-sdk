@@ -67,7 +67,7 @@ public class ResponsiblePerson implements AdditionalDataHolder, Parsable {
      */
     private String postalCode;
     /**
-     * The state of province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters
+     * The state or province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters
      */
     private String stateOrProvince;
     /**
@@ -191,7 +191,7 @@ public class ResponsiblePerson implements AdditionalDataHolder, Parsable {
         return this.postalCode;
     }
     /**
-     * Gets the stateOrProvince property value. The state of province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters
+     * Gets the stateOrProvince property value. The state or province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -296,7 +296,7 @@ public class ResponsiblePerson implements AdditionalDataHolder, Parsable {
         this.postalCode = value;
     }
     /**
-     * Sets the stateOrProvince property value. The state of province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters
+     * Sets the stateOrProvince property value. The state or province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters
      * @param value Value to set for the stateOrProvince property.
      */
     public void setStateOrProvince(@jakarta.annotation.Nullable final String value) {

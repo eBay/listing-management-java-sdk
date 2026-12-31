@@ -49,7 +49,7 @@ public class DisableRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/location/{merchantLocationKey}/disable", rawUrl);
     }
     /**
-     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
+     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able to modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
      * @return a {@link DisablePostResponse}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 404 status code
@@ -60,7 +60,7 @@ public class DisableRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
+     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able to modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link DisablePostResponse}
      * @throws Error When receiving a 400 status code
@@ -77,7 +77,7 @@ public class DisableRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, DisablePostResponse::createFromDiscriminatorValue);
     }
     /**
-     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
+     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able to modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -85,7 +85,7 @@ public class DisableRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
+     * This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able to modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

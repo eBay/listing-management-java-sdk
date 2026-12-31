@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * This enumerated type lists the types that are available for Shipping Regions. | - **DOMESTIC**: Listing and Item Shipped market places are the same. - **INTERNATIONAL_MATURED_REGION**: Items are shipped outside of the listing marketplace and shipped to one of the countries described in the policy page. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4 - **INTERNATIONAL_EMERGING_REGION**: Items are shipped outside of the listing marketplace and shipped to countries which are not part of the International Mature region. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4
+ * This enumerated type lists the types that are available for Shipping Regions. | - **DOMESTIC**: Listing and Item Shipped marketplaces are the same. - **INTERNATIONAL_MATURED_REGION**: Items are shipped outside of the listing marketplace and shipped to one of the countries described in the policy page. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4 - **INTERNATIONAL_EMERGING_REGION**: Items are shipped outside of the listing marketplace and shipped to countries which are not part of the International Mature region. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum ShippingRegionTypeEnum implements ValuedEnum {

@@ -31,7 +31,7 @@ public class BulkInventoryItemResponse implements AdditionalDataHolder, Parsable
      */
     private Map<String, Object> additionalData;
     /**
-     * This is the base container of the &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item creation/update is captured under this container.
+     * This is the base container of the &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item creation/update are captured under this container.
      */
     private java.util.List<InventoryItemResponse> responses;
     /**
@@ -69,7 +69,7 @@ public class BulkInventoryItemResponse implements AdditionalDataHolder, Parsable
         return deserializerMap;
     }
     /**
-     * Gets the responses property value. This is the base container of the &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item creation/update is captured under this container.
+     * Gets the responses property value. This is the base container of the &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item creation/update are captured under this container.
      * @return a {@link java.util.List<InventoryItemResponse>}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class BulkInventoryItemResponse implements AdditionalDataHolder, Parsable
         this.additionalData = value;
     }
     /**
-     * Sets the responses property value. This is the base container of the &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item creation/update is captured under this container.
+     * Sets the responses property value. This is the base container of the &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item creation/update are captured under this container.
      * @param value Value to set for the responses property.
      */
     public void setResponses(@jakarta.annotation.Nullable final java.util.List<InventoryItemResponse> value) {

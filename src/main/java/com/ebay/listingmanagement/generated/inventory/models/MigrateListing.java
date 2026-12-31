@@ -31,7 +31,7 @@ public class MigrateListing implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meet the requirements that are stated at the top of this Call Reference page.
+     * The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meets the requirements that are stated at the top of this Call Reference page.
      */
     private String listingId;
     /**
@@ -69,7 +69,7 @@ public class MigrateListing implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the listingId property value. The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meet the requirements that are stated at the top of this Call Reference page.
+     * Gets the listingId property value. The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meets the requirements that are stated at the top of this Call Reference page.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class MigrateListing implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the listingId property value. The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meet the requirements that are stated at the top of this Call Reference page.
+     * Sets the listingId property value. The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meets the requirements that are stated at the top of this Call Reference page.
      * @param value Value to set for the listingId property.
      */
     public void setListingId(@jakarta.annotation.Nullable final String value) {

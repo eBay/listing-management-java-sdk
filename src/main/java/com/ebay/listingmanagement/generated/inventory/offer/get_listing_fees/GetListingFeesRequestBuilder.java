@@ -52,7 +52,7 @@ public class GetListingFeesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * This call is used to retrieve the expected listing fees for up to 250 unpublished offers. An array of one or more &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeywithid.offerid&quot; target=&quot;_blank&quot;&gt;&gt;offerId&lt;/a&gt; values are passed in under the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeyswithid.offers&quot; target=&quot;_blank&quot;&gt;offers&lt;/a&gt; container.&lt;br&gt;&lt;br&gt;In the response payload, all listing fees are grouped by eBay marketplace, and listing fees per offer are not shown. A &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.feesummary.fees&quot; target=&quot;_blank&quot;&gt;fees&lt;/a&gt; container will be returned for each eBay marketplace where the seller is selling the products associated with the specified offers. &lt;br&gt;&lt;br&gt;Errors will occur if the seller passes in &lt;strong&gt;offerIds&lt;/strong&gt; that represent published offers, so this call should be made before the seller publishes offers with the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer&quot; target=&quot;_blank&quot;&gt;publishOffer&lt;/a&gt;.
-     * @param body List of offers that needs fee information
+     * @param body List of offers that need fee information
      * @return a {@link FeesSummaryResponse}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 404 status code
@@ -64,7 +64,7 @@ public class GetListingFeesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * This call is used to retrieve the expected listing fees for up to 250 unpublished offers. An array of one or more &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeywithid.offerid&quot; target=&quot;_blank&quot;&gt;&gt;offerId&lt;/a&gt; values are passed in under the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeyswithid.offers&quot; target=&quot;_blank&quot;&gt;offers&lt;/a&gt; container.&lt;br&gt;&lt;br&gt;In the response payload, all listing fees are grouped by eBay marketplace, and listing fees per offer are not shown. A &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.feesummary.fees&quot; target=&quot;_blank&quot;&gt;fees&lt;/a&gt; container will be returned for each eBay marketplace where the seller is selling the products associated with the specified offers. &lt;br&gt;&lt;br&gt;Errors will occur if the seller passes in &lt;strong&gt;offerIds&lt;/strong&gt; that represent published offers, so this call should be made before the seller publishes offers with the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer&quot; target=&quot;_blank&quot;&gt;publishOffer&lt;/a&gt;.
-     * @param body List of offers that needs fee information
+     * @param body List of offers that need fee information
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link FeesSummaryResponse}
      * @throws Error When receiving a 400 status code
@@ -83,7 +83,7 @@ public class GetListingFeesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * This call is used to retrieve the expected listing fees for up to 250 unpublished offers. An array of one or more &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeywithid.offerid&quot; target=&quot;_blank&quot;&gt;&gt;offerId&lt;/a&gt; values are passed in under the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeyswithid.offers&quot; target=&quot;_blank&quot;&gt;offers&lt;/a&gt; container.&lt;br&gt;&lt;br&gt;In the response payload, all listing fees are grouped by eBay marketplace, and listing fees per offer are not shown. A &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.feesummary.fees&quot; target=&quot;_blank&quot;&gt;fees&lt;/a&gt; container will be returned for each eBay marketplace where the seller is selling the products associated with the specified offers. &lt;br&gt;&lt;br&gt;Errors will occur if the seller passes in &lt;strong&gt;offerIds&lt;/strong&gt; that represent published offers, so this call should be made before the seller publishes offers with the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer&quot; target=&quot;_blank&quot;&gt;publishOffer&lt;/a&gt;.
-     * @param body List of offers that needs fee information
+     * @param body List of offers that need fee information
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -92,7 +92,7 @@ public class GetListingFeesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * This call is used to retrieve the expected listing fees for up to 250 unpublished offers. An array of one or more &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeywithid.offerid&quot; target=&quot;_blank&quot;&gt;&gt;offerId&lt;/a&gt; values are passed in under the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.offerkeyswithid.offers&quot; target=&quot;_blank&quot;&gt;offers&lt;/a&gt; container.&lt;br&gt;&lt;br&gt;In the response payload, all listing fees are grouped by eBay marketplace, and listing fees per offer are not shown. A &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-getlistingfees.feesummary.fees&quot; target=&quot;_blank&quot;&gt;fees&lt;/a&gt; container will be returned for each eBay marketplace where the seller is selling the products associated with the specified offers. &lt;br&gt;&lt;br&gt;Errors will occur if the seller passes in &lt;strong&gt;offerIds&lt;/strong&gt; that represent published offers, so this call should be made before the seller publishes offers with the &lt;a href=&quot;/develop/api/sell/inventory_api#sell-inventory_api-offer-publishoffer&quot; target=&quot;_blank&quot;&gt;publishOffer&lt;/a&gt;.
-     * @param body List of offers that needs fee information
+     * @param body List of offers that need fee information
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

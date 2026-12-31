@@ -37,7 +37,7 @@ public class OperatingHours implements AdditionalDataHolder, Parsable {
      */
     private DayOfWeekEnum dayOfWeekEnum;
     /**
-     * This container is used to define the opening and closing times of a store location&apos;s working day (defined in the &lt;strong&gt;dayOfWeekEnum&lt;/strong&gt; field). An &lt;strong&gt;intervals&lt;/strong&gt; container is needed for each day of the week that the store location is open. If a store location closes for lunch (or any other period during the day) and then reopens, multiple &lt;strong&gt;open&lt;/strong&gt; and &lt;strong&gt;close&lt;/strong&gt; pairs are needed &lt;br&gt;&lt;br&gt;This container is returned if operating hours are defined for the store location.
+     * This container is used to define the opening and closing times of a store location&apos;s working day (defined in the &lt;strong&gt;dayOfWeekEnum&lt;/strong&gt; field). An &lt;strong&gt;intervals&lt;/strong&gt; container is needed for each day of the week that the store location is open. If a store location closes for lunch (or any other period during the day) and then reopens, multiple &lt;strong&gt;open&lt;/strong&gt; and &lt;strong&gt;close&lt;/strong&gt; pairs are needed.&lt;br&gt;&lt;br&gt;This container is returned if operating hours are defined for the store location.
      */
     private java.util.List<Interval> intervals;
     /**
@@ -84,7 +84,7 @@ public class OperatingHours implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the intervals property value. This container is used to define the opening and closing times of a store location&apos;s working day (defined in the &lt;strong&gt;dayOfWeekEnum&lt;/strong&gt; field). An &lt;strong&gt;intervals&lt;/strong&gt; container is needed for each day of the week that the store location is open. If a store location closes for lunch (or any other period during the day) and then reopens, multiple &lt;strong&gt;open&lt;/strong&gt; and &lt;strong&gt;close&lt;/strong&gt; pairs are needed &lt;br&gt;&lt;br&gt;This container is returned if operating hours are defined for the store location.
+     * Gets the intervals property value. This container is used to define the opening and closing times of a store location&apos;s working day (defined in the &lt;strong&gt;dayOfWeekEnum&lt;/strong&gt; field). An &lt;strong&gt;intervals&lt;/strong&gt; container is needed for each day of the week that the store location is open. If a store location closes for lunch (or any other period during the day) and then reopens, multiple &lt;strong&gt;open&lt;/strong&gt; and &lt;strong&gt;close&lt;/strong&gt; pairs are needed.&lt;br&gt;&lt;br&gt;This container is returned if operating hours are defined for the store location.
      * @return a {@link java.util.List<Interval>}
      */
     @jakarta.annotation.Nullable
@@ -116,7 +116,7 @@ public class OperatingHours implements AdditionalDataHolder, Parsable {
         this.dayOfWeekEnum = value;
     }
     /**
-     * Sets the intervals property value. This container is used to define the opening and closing times of a store location&apos;s working day (defined in the &lt;strong&gt;dayOfWeekEnum&lt;/strong&gt; field). An &lt;strong&gt;intervals&lt;/strong&gt; container is needed for each day of the week that the store location is open. If a store location closes for lunch (or any other period during the day) and then reopens, multiple &lt;strong&gt;open&lt;/strong&gt; and &lt;strong&gt;close&lt;/strong&gt; pairs are needed &lt;br&gt;&lt;br&gt;This container is returned if operating hours are defined for the store location.
+     * Sets the intervals property value. This container is used to define the opening and closing times of a store location&apos;s working day (defined in the &lt;strong&gt;dayOfWeekEnum&lt;/strong&gt; field). An &lt;strong&gt;intervals&lt;/strong&gt; container is needed for each day of the week that the store location is open. If a store location closes for lunch (or any other period during the day) and then reopens, multiple &lt;strong&gt;open&lt;/strong&gt; and &lt;strong&gt;close&lt;/strong&gt; pairs are needed.&lt;br&gt;&lt;br&gt;This container is returned if operating hours are defined for the store location.
      * @param value Value to set for the intervals property.
      */
     public void setIntervals(@jakarta.annotation.Nullable final java.util.List<Interval> value) {

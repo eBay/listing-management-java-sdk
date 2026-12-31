@@ -43,7 +43,7 @@ public class PackageWeightAndSize implements AdditionalDataHolder, Parsable {
      */
     private Boolean shippingIrregular;
     /**
-     * This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package are needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.
+     * This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package is needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.
      */
     private Weight weight;
     /**
@@ -108,7 +108,7 @@ public class PackageWeightAndSize implements AdditionalDataHolder, Parsable {
         return this.shippingIrregular;
     }
     /**
-     * Gets the weight property value. This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package are needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.
+     * Gets the weight property value. This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package is needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.
      * @return a {@link Weight}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class PackageWeightAndSize implements AdditionalDataHolder, Parsable {
         this.shippingIrregular = value;
     }
     /**
-     * Sets the weight property value. This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package are needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.
+     * Sets the weight property value. This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package is needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.
      * @param value Value to set for the weight property.
      */
     public void setWeight(@jakarta.annotation.Nullable final Weight value) {

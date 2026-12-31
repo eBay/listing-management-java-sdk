@@ -31,7 +31,7 @@ public class BulkGetInventoryItemResponse implements AdditionalDataHolder, Parsa
      */
     private Map<String, Object> additionalData;
     /**
-     * This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval is captured under this container.
+     * This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval are captured under this container.
      */
     private java.util.List<GetInventoryItemResponse> responses;
     /**
@@ -69,7 +69,7 @@ public class BulkGetInventoryItemResponse implements AdditionalDataHolder, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the responses property value. This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval is captured under this container.
+     * Gets the responses property value. This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval are captured under this container.
      * @return a {@link java.util.List<GetInventoryItemResponse>}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class BulkGetInventoryItemResponse implements AdditionalDataHolder, Parsa
         this.additionalData = value;
     }
     /**
-     * Sets the responses property value. This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval is captured under this container.
+     * Sets the responses property value. This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval are captured under this container.
      * @param value Value to set for the responses property.
      */
     public void setResponses(@jakarta.annotation.Nullable final java.util.List<GetInventoryItemResponse> value) {

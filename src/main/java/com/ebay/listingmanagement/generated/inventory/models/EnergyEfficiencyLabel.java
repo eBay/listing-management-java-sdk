@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type provides information about the energy efficiency for certain durable goods.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; When providing energy efficiency information on an appliance or smartphones and tablets listing, the energy efficiency &lt;b&gt;rating&lt;/b&gt; and &lt;b&gt;range&lt;/b&gt; of the item must be specified through the the &lt;a href= &quot;/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-bulkcreateorreplaceinventoryitem.product.aspects&quot; target=&quot;_blank&quot;&gt;aspects&lt;/a&gt; field when creating the inventory item record. Use the &lt;a href= &quot;/develop/api/sell/taxonomy_api#sell-taxonomy_api-category_tree-getitemaspectsforcategory&quot; target=&quot;_blank&quot;&gt;getItemAspectsForCategory&lt;/a&gt; method of the Taxonomy API to retrieve applicable rating and range values for a specified category.&lt;/p&gt;&lt;/div&gt;
+ * This type provides information about the energy efficiency for certain durable goods.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; When providing energy efficiency information on an appliance or smartphones and tablets listing, the energy efficiency &lt;b&gt;rating&lt;/b&gt; and &lt;b&gt;range&lt;/b&gt; of the item must be specified through the &lt;a href= &quot;/develop/api/sell/inventory_api#sell-inventory_api-inventory_item-bulkcreateorreplaceinventoryitem.product.aspects&quot; target=&quot;_blank&quot;&gt;aspects&lt;/a&gt; field when creating the inventory item record. Use the &lt;a href= &quot;/develop/api/sell/taxonomy_api#sell-taxonomy_api-category_tree-getitemaspectsforcategory&quot; target=&quot;_blank&quot;&gt;getItemAspectsForCategory&lt;/a&gt; method of the Taxonomy API to retrieve applicable rating and range values for a specified category.&lt;/p&gt;&lt;/div&gt;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class EnergyEfficiencyLabel implements AdditionalDataHolder, Parsable {
@@ -31,7 +31,7 @@ public class EnergyEfficiencyLabel implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * A brief verbal summary of the information included on the Energy Efficiency Label for an item.&lt;br&gt;&lt;br&gt;For example, &lt;i&gt;On a scale of A to G the rating is E.&lt;/i&gt;
+     * A brief verbal summary of the information included on the Energy Efficiency Label for an item.&lt;br&gt;&lt;br&gt;For example, &lt;i&gt;on a scale of A to G the rating is E.&lt;/i&gt;
      */
     private String imageDescription;
     /**
@@ -79,7 +79,7 @@ public class EnergyEfficiencyLabel implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the imageDescription property value. A brief verbal summary of the information included on the Energy Efficiency Label for an item.&lt;br&gt;&lt;br&gt;For example, &lt;i&gt;On a scale of A to G the rating is E.&lt;/i&gt;
+     * Gets the imageDescription property value. A brief verbal summary of the information included on the Energy Efficiency Label for an item.&lt;br&gt;&lt;br&gt;For example, &lt;i&gt;on a scale of A to G the rating is E.&lt;/i&gt;
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class EnergyEfficiencyLabel implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the imageDescription property value. A brief verbal summary of the information included on the Energy Efficiency Label for an item.&lt;br&gt;&lt;br&gt;For example, &lt;i&gt;On a scale of A to G the rating is E.&lt;/i&gt;
+     * Sets the imageDescription property value. A brief verbal summary of the information included on the Energy Efficiency Label for an item.&lt;br&gt;&lt;br&gt;For example, &lt;i&gt;on a scale of A to G the rating is E.&lt;/i&gt;
      * @param value Value to set for the imageDescription property.
      */
     public void setImageDescription(@jakarta.annotation.Nullable final String value) {

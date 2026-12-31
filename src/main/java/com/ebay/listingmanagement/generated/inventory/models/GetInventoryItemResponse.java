@@ -43,7 +43,7 @@ public class GetInventoryItemResponse implements AdditionalDataHolder, Parsable 
      */
     private String sku;
     /**
-     * The HTTP status code returned in this field indicates the success or failure of retrieving the inventory item record for the inventory item specified in the &lt;strong&gt;sku&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.
+     * The HTTP status code returned in this field indicates the success or failure of retrieving the inventory item record for the inventory item specified in the &lt;strong&gt;sku&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.
      */
     private Integer statusCode;
     /**
@@ -113,7 +113,7 @@ public class GetInventoryItemResponse implements AdditionalDataHolder, Parsable 
         return this.sku;
     }
     /**
-     * Gets the statusCode property value. The HTTP status code returned in this field indicates the success or failure of retrieving the inventory item record for the inventory item specified in the &lt;strong&gt;sku&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.
+     * Gets the statusCode property value. The HTTP status code returned in this field indicates the success or failure of retrieving the inventory item record for the inventory item specified in the &lt;strong&gt;sku&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -170,7 +170,7 @@ public class GetInventoryItemResponse implements AdditionalDataHolder, Parsable 
         this.sku = value;
     }
     /**
-     * Sets the statusCode property value. The HTTP status code returned in this field indicates the success or failure of retrieving the inventory item record for the inventory item specified in the &lt;strong&gt;sku&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.
+     * Sets the statusCode property value. The HTTP status code returned in this field indicates the success or failure of retrieving the inventory item record for the inventory item specified in the &lt;strong&gt;sku&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.
      * @param value Value to set for the statusCode property.
      */
     public void setStatusCode(@jakarta.annotation.Nullable final Integer value) {
