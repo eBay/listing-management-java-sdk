@@ -31,7 +31,7 @@ public class BulkMigrateListingResponse implements AdditionalDataHolder, Parsabl
      */
     private Map<String, Object> additionalData;
     /**
-     * This is the base container of the response payload of the &lt;strong&gt;bulkMigrateListings&lt;/strong&gt; call. The results of each attempted listing migration is captured under this container.
+     * This is the base container of the response payload of the &lt;strong&gt;bulkMigrateListings&lt;/strong&gt; call. The results of each attempted listing migration are captured under this container.
      */
     private java.util.List<MigrateListingResponse> responses;
     /**
@@ -69,7 +69,7 @@ public class BulkMigrateListingResponse implements AdditionalDataHolder, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the responses property value. This is the base container of the response payload of the &lt;strong&gt;bulkMigrateListings&lt;/strong&gt; call. The results of each attempted listing migration is captured under this container.
+     * Gets the responses property value. This is the base container of the response payload of the &lt;strong&gt;bulkMigrateListings&lt;/strong&gt; call. The results of each attempted listing migration are captured under this container.
      * @return a {@link java.util.List<MigrateListingResponse>}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class BulkMigrateListingResponse implements AdditionalDataHolder, Parsabl
         this.additionalData = value;
     }
     /**
-     * Sets the responses property value. This is the base container of the response payload of the &lt;strong&gt;bulkMigrateListings&lt;/strong&gt; call. The results of each attempted listing migration is captured under this container.
+     * Sets the responses property value. This is the base container of the response payload of the &lt;strong&gt;bulkMigrateListings&lt;/strong&gt; call. The results of each attempted listing migration are captured under this container.
      * @param value Value to set for the responses property.
      */
     public void setResponses(@jakarta.annotation.Nullable final java.util.List<MigrateListingResponse> value) {

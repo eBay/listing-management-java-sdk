@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * The present status of the template. You cannot create or modify a schedule using a template with an &lt;code&gt;INACTIVE&lt;/code&gt; status. 
+ * The enumeration value that indicates the state of the schedule.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum StatusEnum implements ValuedEnum {

@@ -31,7 +31,7 @@ public class BulkEbayOfferDetailsWithKeys implements AdditionalDataHolder, Parsa
      */
     private Map<String, Object> additionalData;
     /**
-     * The details of each offer that is being created is passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.
+     * The details of each offer that is being created are passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.
      */
     private java.util.List<EbayOfferDetailsWithKeys> requests;
     /**
@@ -69,7 +69,7 @@ public class BulkEbayOfferDetailsWithKeys implements AdditionalDataHolder, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the requests property value. The details of each offer that is being created is passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.
+     * Gets the requests property value. The details of each offer that is being created are passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.
      * @return a {@link java.util.List<EbayOfferDetailsWithKeys>}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class BulkEbayOfferDetailsWithKeys implements AdditionalDataHolder, Parsa
         this.additionalData = value;
     }
     /**
-     * Sets the requests property value. The details of each offer that is being created is passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.
+     * Sets the requests property value. The details of each offer that is being created are passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.
      * @param value Value to set for the requests property.
      */
     public void setRequests(@jakarta.annotation.Nullable final java.util.List<EbayOfferDetailsWithKeys> value) {

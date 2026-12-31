@@ -39,7 +39,7 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
      */
     private String inventoryItemGroupKey;
     /**
-     * This container exists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.
+     * This container consists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.
      */
     private java.util.List<InventoryItemListing> inventoryItems;
     /**
@@ -47,11 +47,11 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
      */
     private String listingId;
     /**
-     * This is the unique identifier of the eBay Marketplace where the listing resides. The value fo the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
+     * This is the unique identifier of the eBay Marketplace where the listing resides. The value for the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
      */
     private MarketplaceEnum marketplaceId;
     /**
-     * This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.
+     * This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.
      */
     private Integer statusCode;
     /**
@@ -115,7 +115,7 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
         return this.inventoryItemGroupKey;
     }
     /**
-     * Gets the inventoryItems property value. This container exists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.
+     * Gets the inventoryItems property value. This container consists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.
      * @return a {@link java.util.List<InventoryItemListing>}
      */
     @jakarta.annotation.Nullable
@@ -131,7 +131,7 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
         return this.listingId;
     }
     /**
-     * Gets the marketplaceId property value. This is the unique identifier of the eBay Marketplace where the listing resides. The value fo the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
+     * Gets the marketplaceId property value. This is the unique identifier of the eBay Marketplace where the listing resides. The value for the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
      * @return a {@link MarketplaceEnum}
      */
     @jakarta.annotation.Nullable
@@ -139,7 +139,7 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
         return this.marketplaceId;
     }
     /**
-     * Gets the statusCode property value. This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.
+     * Gets the statusCode property value. This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
         this.inventoryItemGroupKey = value;
     }
     /**
-     * Sets the inventoryItems property value. This container exists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.
+     * Sets the inventoryItems property value. This container consists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.
      * @param value Value to set for the inventoryItems property.
      */
     public void setInventoryItems(@jakarta.annotation.Nullable final java.util.List<InventoryItemListing> value) {
@@ -205,14 +205,14 @@ public class MigrateListingResponse implements AdditionalDataHolder, Parsable {
         this.listingId = value;
     }
     /**
-     * Sets the marketplaceId property value. This is the unique identifier of the eBay Marketplace where the listing resides. The value fo the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
+     * Sets the marketplaceId property value. This is the unique identifier of the eBay Marketplace where the listing resides. The value for the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
      * @param value Value to set for the marketplaceId property.
      */
     public void setMarketplaceId(@jakarta.annotation.Nullable final MarketplaceEnum value) {
         this.marketplaceId = value;
     }
     /**
-     * Sets the statusCode property value. This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.
+     * Sets the statusCode property value. This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.
      * @param value Value to set for the statusCode property.
      */
     public void setStatusCode(@jakarta.annotation.Nullable final Integer value) {

@@ -51,7 +51,7 @@ public class CustomerServiceMetricTaskCollection implements AdditionalDataHolder
      */
     private String prev;
     /**
-     * An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.
      */
     private java.util.List<ServiceMetricsTask> tasks;
     /**
@@ -142,7 +142,7 @@ public class CustomerServiceMetricTaskCollection implements AdditionalDataHolder
         return this.prev;
     }
     /**
-     * Gets the tasks property value. An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.
+     * Gets the tasks property value. An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.
      * @return a {@link java.util.List<ServiceMetricsTask>}
      */
     @jakarta.annotation.Nullable
@@ -215,7 +215,7 @@ public class CustomerServiceMetricTaskCollection implements AdditionalDataHolder
         this.prev = value;
     }
     /**
-     * Sets the tasks property value. An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.
+     * Sets the tasks property value. An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.
      * @param value Value to set for the tasks property.
      */
     public void setTasks(@jakarta.annotation.Nullable final java.util.List<ServiceMetricsTask> value) {

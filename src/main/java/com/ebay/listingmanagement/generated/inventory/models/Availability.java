@@ -38,7 +38,7 @@ public class Availability implements AdditionalDataHolder, Parsable {
     @Deprecated
     private java.util.List<PickupAtLocationAvailability> pickupAtLocationAvailability;
     /**
-     * This container specifies the quantity of the inventory item that are available for purchase across one or more eBay marketplaces.
+     * This container specifies the quantity of the inventory item that is available for purchase across one or more eBay marketplaces.
      */
     private ShipToLocationAvailability shipToLocationAvailability;
     /**
@@ -88,7 +88,7 @@ public class Availability implements AdditionalDataHolder, Parsable {
         return this.pickupAtLocationAvailability;
     }
     /**
-     * Gets the shipToLocationAvailability property value. This container specifies the quantity of the inventory item that are available for purchase across one or more eBay marketplaces.
+     * Gets the shipToLocationAvailability property value. This container specifies the quantity of the inventory item that is available for purchase across one or more eBay marketplaces.
      * @return a {@link ShipToLocationAvailability}
      */
     @jakarta.annotation.Nullable
@@ -123,7 +123,7 @@ public class Availability implements AdditionalDataHolder, Parsable {
         this.pickupAtLocationAvailability = value;
     }
     /**
-     * Sets the shipToLocationAvailability property value. This container specifies the quantity of the inventory item that are available for purchase across one or more eBay marketplaces.
+     * Sets the shipToLocationAvailability property value. This container specifies the quantity of the inventory item that is available for purchase across one or more eBay marketplaces.
      * @param value Value to set for the shipToLocationAvailability property.
      */
     public void setShipToLocationAvailability(@jakarta.annotation.Nullable final ShipToLocationAvailability value) {

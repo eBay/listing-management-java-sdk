@@ -51,7 +51,7 @@ public class InventoryTaskCollection implements AdditionalDataHolder, Parsable {
      */
     private String prev;
     /**
-     * An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria excludes all tasks.&lt;/span&gt;
+     * An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria exclude all tasks.&lt;/span&gt;
      */
     private java.util.List<InventoryTask> tasks;
     /**
@@ -139,7 +139,7 @@ public class InventoryTaskCollection implements AdditionalDataHolder, Parsable {
         return this.prev;
     }
     /**
-     * Gets the tasks property value. An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria excludes all tasks.&lt;/span&gt;
+     * Gets the tasks property value. An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria exclude all tasks.&lt;/span&gt;
      * @return a {@link java.util.List<InventoryTask>}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class InventoryTaskCollection implements AdditionalDataHolder, Parsable {
         this.prev = value;
     }
     /**
-     * Sets the tasks property value. An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria excludes all tasks.&lt;/span&gt;
+     * Sets the tasks property value. An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria exclude all tasks.&lt;/span&gt;
      * @param value Value to set for the tasks property.
      */
     public void setTasks(@jakarta.annotation.Nullable final java.util.List<InventoryTask> value) {

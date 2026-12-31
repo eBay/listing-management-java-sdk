@@ -35,7 +35,7 @@ public class MoveStoreCategoryRequestType implements AdditionalDataHolder, Parsa
      */
     private String categoryId;
     /**
-     * The new parent category of the category to be moved is specified in this field. If the category is being moved to level 1 category, set this value to &lt;b&gt;-999&lt;/b&gt;.
+     * The new parent category of the category to be moved is specified in this field. If the category is being moved to a level 1 category, set this value to &lt;b&gt;-999&lt;/b&gt;.
      */
     private String destinationParentCategoryId;
     /**
@@ -75,7 +75,7 @@ public class MoveStoreCategoryRequestType implements AdditionalDataHolder, Parsa
         return this.categoryId;
     }
     /**
-     * Gets the destinationParentCategoryId property value. The new parent category of the category to be moved is specified in this field. If the category is being moved to level 1 category, set this value to &lt;b&gt;-999&lt;/b&gt;.
+     * Gets the destinationParentCategoryId property value. The new parent category of the category to be moved is specified in this field. If the category is being moved to a level 1 category, set this value to &lt;b&gt;-999&lt;/b&gt;.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +128,7 @@ public class MoveStoreCategoryRequestType implements AdditionalDataHolder, Parsa
         this.categoryId = value;
     }
     /**
-     * Sets the destinationParentCategoryId property value. The new parent category of the category to be moved is specified in this field. If the category is being moved to level 1 category, set this value to &lt;b&gt;-999&lt;/b&gt;.
+     * Sets the destinationParentCategoryId property value. The new parent category of the category to be moved is specified in this field. If the category is being moved to a level 1 category, set this value to &lt;b&gt;-999&lt;/b&gt;.
      * @param value Value to set for the destinationParentCategoryId property.
      */
     public void setDestinationParentCategoryId(@jakarta.annotation.Nullable final String value) {

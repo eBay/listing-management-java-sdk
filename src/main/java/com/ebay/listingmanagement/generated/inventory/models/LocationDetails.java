@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used by the &lt;b&gt;createInventoryLocation&lt;/b&gt; call to provide an full or partial address of an inventory location.
+ * This type is used by the &lt;b&gt;createInventoryLocation&lt;/b&gt; call to provide a full or partial address of an inventory location.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LocationDetails implements AdditionalDataHolder, Parsable {

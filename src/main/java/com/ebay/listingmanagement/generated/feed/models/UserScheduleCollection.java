@@ -51,7 +51,7 @@ public class UserScheduleCollection implements AdditionalDataHolder, Parsable {
      */
     private String prev;
     /**
-     * An array of the schedules on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the schedules on this page. An empty array is returned if the filter criteria exclude all tasks.
      */
     private java.util.List<UserScheduleResponse> schedules;
     /**
@@ -139,7 +139,7 @@ public class UserScheduleCollection implements AdditionalDataHolder, Parsable {
         return this.prev;
     }
     /**
-     * Gets the schedules property value. An array of the schedules on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * Gets the schedules property value. An array of the schedules on this page. An empty array is returned if the filter criteria exclude all tasks.
      * @return a {@link java.util.List<UserScheduleResponse>}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class UserScheduleCollection implements AdditionalDataHolder, Parsable {
         this.prev = value;
     }
     /**
-     * Sets the schedules property value. An array of the schedules on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * Sets the schedules property value. An array of the schedules on this page. An empty array is returned if the filter criteria exclude all tasks.
      * @param value Value to set for the schedules property.
      */
     public void setSchedules(@jakarta.annotation.Nullable final java.util.List<UserScheduleResponse> value) {

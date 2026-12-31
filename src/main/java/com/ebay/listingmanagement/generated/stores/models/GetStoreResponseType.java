@@ -51,7 +51,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
      */
     private String url;
     /**
-     * The relative URL path of the Store..
+     * The relative URL path of the Store.
      */
     private String urlPath;
     /**
@@ -134,7 +134,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         return this.url;
     }
     /**
-     * Gets the urlPath property value. The relative URL path of the Store..
+     * Gets the urlPath property value. The relative URL path of the Store.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -198,7 +198,7 @@ public class GetStoreResponseType implements AdditionalDataHolder, Parsable {
         this.url = value;
     }
     /**
-     * Sets the urlPath property value. The relative URL path of the Store..
+     * Sets the urlPath property value. The relative URL path of the Store.
      * @param value Value to set for the urlPath property.
      */
     public void setUrlPath(@jakarta.annotation.Nullable final String value) {

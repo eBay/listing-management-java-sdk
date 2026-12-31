@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * This is the unique identifier of the eBay Marketplace where the listing resides. The value fo the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
+ * This is the unique identifier of the eBay Marketplace where the listing resides. The value for the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum MarketplaceEnum implements ValuedEnum {
